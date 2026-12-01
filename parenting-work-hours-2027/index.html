@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F1EA">
+<title>2027 育兒減工時申請懶人包｜美麗K媽</title>
+<meta name="description" content="育兒減工時怎麼用？先做資格快速檢查，再看薪資補助、職代津貼與申請步驟，附可直接複製的主管／人資溝通範本與勞動部官方連結">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carousel2026.github.io/Karen0316/parenting-work-hours-2027/">
+<meta property="og:title" content="2027 育兒減工時申請懶人包｜美麗K媽">
+<meta property="og:description" content="資格檢查、補助重點、跟公司開口的範本，幫你整理在一起">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ── 版型：沿用 2026-08-06-chatgpt-setup／2026-10-01-7-habits 的米色＋金橘 ── */
+:root{
+  --gold:#D4902A; --gold-bright:#E8A94A; --gold-dim:rgba(212,144,42,0.30);
+  /* 金色當「字」用時太淡（米色底上對比只有2.4）：小字用 gold-tx、大標用 gold-hd（2026-10-15） */
+  --gold-tx:#9A5F14; --gold-hd:#A8691A;
+  --bg:#F4F1EA; --bg2:#FBF8F2; --card:#FFFFFF; --card2:#FAF6EE;
+  --code:#12161f; --code-tx:#e6eaf2;
+  --text:#2c2a26; --dim:#6d6a62; --faint:#a8a39a; --ink:#2a2620;
+  --line:rgba(0,0,0,0.12);
+  --ok:#4a7c3f; --ok-bg:rgba(74,124,63,0.07); --ok-line:rgba(74,124,63,0.25);
+  --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
+  --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
+  --r-md:16px; --r-lg:22px; --pill:50px;
+  --bounce:220ms cubic-bezier(0.22,1,0.36,1);
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text);line-height:1.85;overflow-x:hidden;background:var(--bg);
+  background-image:radial-gradient(118% 54% at 50% 0%, rgba(212,144,42,0.16) 0%, rgba(212,144,42,0.05) 34%, rgba(244,241,234,0) 62%);
+  background-attachment:fixed;}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.g1{position:absolute;width:min(60vw,680px);height:min(60vw,680px);border-radius:50%;background:radial-gradient(circle, rgba(212,144,42,0.13), rgba(212,144,42,0));top:-18%;right:-14%;filter:blur(20px);}
+.g2{position:absolute;width:min(50vw,560px);height:min(50vw,560px);border-radius:50%;background:radial-gradient(circle, rgba(212,178,120,0.12), rgba(212,178,120,0));bottom:-14%;left:-12%;filter:blur(22px);}
+.wrap{max-width:720px;margin:0 auto;position:relative;}
+.js .fade{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+a{color:var(--gold-tx);text-decoration:none;}
+.g{color:var(--gold-tx);}
+
+/* ═════ ① 懸浮按鈕：電腦版掛右側、手機版浮在底部；滑到研究所介紹時自動收起 ═════ */
+.float-cta{position:fixed;z-index:40;transition:opacity .3s ease,transform .3s ease;}
+.float-cta.hide{opacity:0;pointer-events:none;}
+.fc-card{display:none;}
+.fc-pill{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1406;font-weight:900;font-size:15px;padding:14px 26px;border-radius:var(--pill);box-shadow:0 10px 28px rgba(120,80,20,0.32);white-space:nowrap;}
+.fc-pill .ar{transition:transform .2s;}
+.fc-pill:hover .ar{transform:translateX(3px);}
+/* 手機／平板：底部置中 */
+@media(max-width:1119px){
+  .float-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);}
+  .float-cta.hide{transform:translate(-50%,20px);}
+  body{padding-bottom:84px;}
+}
+/* 電腦：右側卡片 */
+@media(min-width:1120px){
+  .float-cta{top:120px;right:max(24px,calc((100vw - 720px)/2 - 272px));width:240px;}
+  .float-cta.hide{transform:translateX(16px);}
+  .fc-pill{display:none;}
+  .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
+  .fc-card .k{font-family:var(--sans);font-size:12px;letter-spacing:0.08em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
+  .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
+  .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
+  .fc-card a:hover{transform:translateY(-2px);}
+}
+
+/* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
+.hero{position:relative;z-index:1;padding:60px 30px 36px;}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
+.hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
+/* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
+.nw{display:inline-block;}
+.hero-sub,.sec>p,.ch-body p,.tipline{text-wrap:pretty;}
+.hero .h-sub{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-tx);margin-bottom:14px;}
+.hero-sub{font-size:15px;color:var(--dim);line-height:1.85;margin-bottom:24px;}
+/* 這頁有什麼：數字跟單位寫在一起，點了直接跳到那一段 */
+.toc{margin-bottom:24px;}
+.toc .tt{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:0.05em;margin-bottom:8px;}
+.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+.toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
+.toc a:hover{border-color:var(--gold);}
+.toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.toc a i{font-style:normal;color:var(--gold-tx);display:inline-flex;}
+.ic{display:block;flex-shrink:0;}
+.fc-pill .ar{display:inline-flex;}
+/* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
+.mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
+.mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
+
+.mid-intro .who{display:flex;align-items:center;gap:14px;}
+.mid-intro .who img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.mid-intro .nm{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);}
+.mid-intro .tt2{font-size:12px;color:var(--dim);line-height:1.4;}
+.mid-intro .proof{display:flex;align-items:flex-end;gap:14px;border-top:1px dashed var(--line);margin-top:12px;padding-top:11px;}
+.mid-intro .num{flex-shrink:0;line-height:1.2;}
+.mid-intro .num .d{font-size:11px;color:var(--dim);}
+.mid-intro .num .v{font-family:"Inter";font-weight:800;font-size:18px;color:var(--gold-hd);white-space:nowrap;}
+.mid-intro .txt{font-size:14.5px;line-height:1.6;color:var(--text);padding-left:14px;border-left:1px solid var(--line);}
+.mid-intro .txt b{color:var(--ink);}
+.m-br{display:none;}
+
+/* ═════ ② 乾貨區 ═════ */
+.sec{position:relative;z-index:1;padding:38px 30px;border-top:1px solid var(--line);}
+.sec-tag{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.sec h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:14px;color:var(--ink);}
+.sec>p{font-size:15px;color:var(--text);line-height:1.9;margin-bottom:14px;}
+.tipline{font-size:13.5px;color:var(--dim);line-height:1.75;border-left:2px solid var(--gold-dim);padding-left:14px;margin:13px 0 2px;}
+.tipline b{color:var(--gold-tx);}
+
+.tblwrap{overflow-x:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th{background:rgba(212,144,42,0.12);color:var(--gold-tx);font-weight:700;text-align:left;padding:10px 13px;border-bottom:2px solid var(--gold-dim);white-space:nowrap;}
+.tbl td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;}
+.tbl td:first-child{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.tbl td:nth-child(2){font-weight:700;color:var(--ink);white-space:nowrap;}
+.tbl tr:last-child td{border-bottom:none;}
+
+.acc{display:flex;flex-direction:column;gap:10px;}
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;}
+details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
+details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
+details.ch summary::-webkit-details-marker{display:none;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:"Inter";font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
+.ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
+.ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
+.ch-mk::before,.ch-mk::after{content:"";position:absolute;background:var(--gold);border-radius:2px;transition:transform .25s ease,opacity .25s;}
+.ch-mk::before{top:10px;left:4px;width:14px;height:2px;}
+.ch-mk::after{top:4px;left:10px;width:2px;height:14px;}
+details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
+.ch-body{padding:6px 18px 18px;border-top:1px solid var(--line);}
+.ch-body p{font-size:14px;line-height:1.82;margin:10px 0;}
+.pos{background:rgba(212,144,42,0.08);border:1px solid var(--gold-dim);border-radius:12px;padding:11px 14px;margin:10px 0 2px;font-size:13.6px;line-height:1.72;}
+.pos b{color:var(--gold-tx);}
+.judge{border-radius:12px;padding:11px 14px;margin:7px 0;font-size:13.6px;line-height:1.72;}
+.judge.no{background:var(--no-bg);border:1px solid var(--no-line);color:#7a3320;}
+.judge.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:#2f5228;}
+.judge .jl{font-weight:700;font-size:12.5px;letter-spacing:0.05em;display:block;margin-bottom:2px;}
+.judge.no .jl{color:var(--no);}
+.judge.ok .jl{color:var(--ok);}
+
+.cp{background:var(--code);border:2px solid var(--gold);border-radius:var(--r-md);padding:16px;margin:12px 0 2px;position:relative;box-shadow:0 10px 34px rgba(120,90,30,0.16);}
+.cp .pl{min-height:36px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.08em;color:var(--gold-bright);margin-bottom:11px;max-width:calc(100% - 96px);}
+.cp pre{font-family:var(--mono);font-size:13px;line-height:1.85;color:var(--code-tx);white-space:pre-wrap;word-break:break-word;}
+.cp .ph{color:var(--gold-bright);}
+.copy-btn{position:absolute;top:8px;right:8px;min-height:44px;background:var(--gold);border:1px solid var(--gold);color:#1a1406;font-family:var(--sans);font-size:13.5px;font-weight:700;padding:0 18px;border-radius:50px;cursor:pointer;}
+
+.ck{display:flex;gap:11px;align-items:flex-start;padding:9px 0;cursor:pointer;border-bottom:1px dashed var(--line);}
+.ck:last-of-type{border-bottom:none;}
+.ck input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:19px;height:19px;margin-top:4px;border:2px solid var(--gold-dim);border-radius:5px;background:var(--bg2);cursor:pointer;position:relative;transition:all .18s;}
+.ck input:checked{background:var(--gold);border-color:var(--gold);}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #1a1406;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.ck span{font-size:14.5px;line-height:1.7;}
+.ck input:checked + span{color:var(--faint);text-decoration:line-through;}
+.cklist{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:8px 18px;}
+
+/* ═════ ③ 研究所介紹：跟上面同一套米色＋白卡，不另外換成深色 ═════ */
+.inst{position:relative;z-index:1;padding:44px 30px 40px;border-top:1px solid var(--line);}
+.inst .kk{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.inst h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:16px;color:var(--ink);}
+.inst h2 .g{color:var(--gold-hd);}
+.inst .lead{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.7;color:var(--ink);margin-bottom:16px;padding-left:14px;border-left:3px solid var(--gold);}
+.founder{margin-bottom:24px;}
+.founder p{font-size:14.5px;line-height:1.9;color:var(--text);margin-bottom:10px;}
+.founder p b{color:var(--gold-tx);}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px;}
+.big .b{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r-md);padding:16px 10px;text-align:center;}
+.big .bn{font-family:"Inter";font-weight:800;font-size:24px;color:var(--gold-hd);line-height:1.1;}
+.big .bl{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5;}
+.inst h3{font-family:var(--serif);font-weight:900;font-size:18px;margin:6px 0 14px;color:var(--ink);}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px;}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;}
+.tool.main{grid-column:1 / -1;border-color:var(--gold-dim);border-left:3px solid var(--gold);background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);}
+.tool .tn{font-weight:900;font-size:15px;color:var(--ink);margin-bottom:4px;}
+.tool .tn em{font-style:normal;font-size:11px;font-weight:700;color:#1a1406;background:var(--gold);border-radius:50px;padding:1px 8px;margin-left:6px;vertical-align:2px;}
+.tool .tn em.soon{background:rgba(0,0,0,0.08);color:var(--dim);}
+.tool .td{font-size:13px;color:var(--dim);line-height:1.7;}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:4px 18px 16px;margin-bottom:30px;}
+.qa .q{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:14px 0 4px;}
+.qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
+.qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
+.fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
+.fit .f::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239A5F14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") no-repeat center/contain;}
+.btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
+.skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
+.skbtn:hover{transform:translateY(-3px);}
+.btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
+
+.footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
+.footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
+.footer .fc{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7;}
+
+/* ── 手機版 ── */
+@media(max-width:600px){
+  .hero{padding:40px 20px 28px;}
+  .hero h1{font-size:28px;}
+  .sec{padding:32px 20px;}
+  .sec h2{font-size:21px;}
+  .mid-intro .proof{flex-direction:column;align-items:flex-start;gap:6px;}
+  .mid-intro .num{display:flex;align-items:baseline;gap:8px;}
+  .mid-intro .num .d{font-size:13px;}
+  .mid-intro .txt{padding-left:0;border-left:none;}
+  .m-br{display:inline;}
+  .tbl{font-size:13px;}
+  .tbl th,.tbl td{padding:10px 10px;}
+  details.ch summary{padding:15px 16px;align-items:flex-start;}
+  .ch-t .en{display:block;margin-top:3px;}
+  .ch-mk{margin-top:4px;}
+  .inst{padding:34px 20px 32px;}
+  .inst h2{font-size:21px;}
+  .founder p{font-size:min(14.5px,calc((100vw - 40px) / 26.5));}
+  .big .bn{font-size:20px;}
+  .tools{grid-template-columns:1fr;}
+  .skbtn{font-size:16px;padding:15px 26px;white-space:nowrap;}
+  .footer{padding:20px 20px 36px;}
+}
+
+/* 手機開了「減少動態效果」：不淡入、不閃光、不平滑捲動（2026-10-15） */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .js .fade{opacity:1;transform:none;transition:none;}
+}
+/* ── 產生器補充：Notion 內容常見的格式 ── */
+.sec p{font-size:15px;line-height:1.9;margin:0 0 12px;}
+.sec .sub-h{font-size:16.5px;}
+.sub-h{font-family:var(--serif);font-weight:700;color:var(--gold-tx);margin:22px 0 8px;line-height:1.5;}
+.h4{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:18px 0 6px;}
+.sec ul.bul,.ch-body ul.bul{margin:6px 0 12px;}
+.bul li ul.bul,.steps li ul.bul{margin:6px 0 2px;}
+ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
+ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
+.bul li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%239A5F14'/%3E%3C/svg%3E") no-repeat center/contain;}
+.pos p{margin:0 0 6px;font-size:13.8px;}
+.pos p:last-child{margin-bottom:0;}
+.tipline p{margin:0;}
+code{font-family:var(--mono);font-size:.9em;background:rgba(212,144,42,0.12);border-radius:4px;padding:1px 5px;}
+.cp{padding-top:58px;}
+.cp{margin:10px 0 14px;box-shadow:none;border-width:1px;}
+.tbl.gen td:first-child{font-family:inherit;font-weight:700;color:var(--ink);}
+.tbl.gen td:nth-child(2){white-space:normal;font-weight:400;color:var(--text);}
+.tbl.gen th{white-space:normal;}
+details.mini{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;}
+details.mini summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;}
+.mini-body{padding:0 14px 12px;}
+.cklist{margin:8px 0 12px;}
+a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:11px 20px;border-radius:var(--pill);margin:4px 0 14px;box-shadow:0 6px 18px rgba(212,144,42,0.26);}
+@media(max-width:600px){
+  .sec p{font-size:14.5px;}
+  .tblwrap{overflow:visible;border:none;background:none;}
+  .tbl.gen thead{display:none;}
+  .tbl.gen,.tbl.gen tbody,.tbl.gen tr,.tbl.gen td{display:block;width:100%;}
+  .tbl.gen tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;}
+  .tbl.gen td{border:none;padding:2px 0;font-size:13.5px;}
+  .tbl.gen td:first-child{font-size:14.5px;margin-bottom:2px;}
+  .tbl.gen td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label);color:var(--dim);font-size:12px;}
+}
+
+/* ── K媽 這頁加的：狀態標籤（照輪播圖例：實心＝已經在發、虛線＝預計）、長條、時間軸 ── */
+.hero-sub b{color:var(--ink);}
+.toc ul{gap:8px;}
+.legend{display:flex;gap:8px;margin:0 0 10px;}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;line-height:1.5;padding:2px 10px;border-radius:var(--pill);white-space:nowrap;}
+.st::before{content:"";width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.st.on{background:rgba(212,144,42,0.14);color:var(--gold-tx);border:1px solid var(--gold-dim);}
+.st.on::before{background:radial-gradient(circle at 35% 30%,#FFE7A3,#E2AE45 55%,#B9812A);}
+.st.wait{background:var(--card);color:var(--dim);border:1px dashed var(--gold);}
+.st.wait::before{border:1.5px dashed var(--gold);}
+.tbl.gen td .st{font-size:12px;}
+.bar{display:flex;height:30px;border-radius:10px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--gold-dim);background:var(--card);}
+.bar span{display:block;height:100%;}
+.bar .b1{flex:10;background:#B9812A;}
+.bar .b2{flex:36;background:var(--gold);border-left:2px solid var(--card);}
+.bar .b3{flex:108;border-left:2px solid var(--card);background:repeating-linear-gradient(135deg,rgba(212,144,42,0.16) 0 8px,rgba(212,144,42,0.04) 8px 16px);outline:2px dashed var(--gold);outline-offset:-3px;border-radius:0 9px 9px 0;}
+.bar-key{list-style:none;margin:0 0 6px;}
+.bar-key li{font-size:14px;line-height:1.7;margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;}
+.bar-key b{color:var(--ink);}
+.tl{list-style:none;margin:6px 0 14px;position:relative;}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--gold-dim);}
+.tl li{position:relative;padding:0 0 14px 30px;font-size:14px;line-height:1.7;}
+.tl li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;box-sizing:border-box;}
+.tl li.done::before{background:var(--gold);border:3px solid var(--bg2);box-shadow:0 0 0 1px var(--gold);}
+.tl li.wait::before{background:var(--bg);border:2px dashed var(--gold);}
+.tl .d{display:block;font-family:"Inter",var(--sans);font-weight:700;font-size:13px;color:var(--gold-tx);}
+.tl li.wait .d{color:var(--no);}
+.src li{font-size:13.5px;}
+.inst .founder p{margin-bottom:8px;}
+@media(max-width:600px){
+  .tbl.gen td .st{margin-left:2px;}
+}
+
+</style>
+<style>
+body{font-size:16px}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button,a,summary,input,select,textarea{touch-action:manipulation}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9A5F14;outline-offset:4px}section{scroll-margin-top:24px}.skip{position:absolute;top:-100px;left:16px;padding:12px 20px;z-index:99;background:white}.skip:focus{top:12px}
+.hero-sub,.sec>p,.ch-body p,.founder p,.copy-text,.ck span,.answer p{font-size:16px}.hero{padding-top:48px}.hero h1{font-size:38px;letter-spacing:-.035em}.hero .h-sub{font-size:16px}.kicker,.fc-card .k,.sec-tag,.inst .kk{font-size:14px}.update{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;color:var(--dim)}.update span{padding:4px 11px;border-radius:8px;background:rgba(212,144,42,.09)}.hero-sub{max-width:40em}.mid-intro{margin-top:24px}.mid-intro .slogan{font-size:17px;white-space:normal}.monogram{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--gold-dim);font:900 27px var(--serif);color:var(--gold-tx)}.mid-intro .tt2{font-size:14px}.mid-intro .txt{font-size:15px}.mid-intro .num .d{font-size:14px}.toc{margin-bottom:0;margin-top:25px}.toc .tt{font-size:14px}.toc a{min-height:44px}.lead-note{background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 18px;margin:18px 0}.lead-note strong{color:var(--gold-tx)}.lead-note p+p{margin-top:5px}.subnote,.tipline,.btn-note,.footer .fc{font-size:14px}.subnote{color:var(--dim);line-height:1.75;margin-top:12px}.sec h2{font-size:27px}.sec h3{font:700 20px/1.6 var(--serif);margin:26px 0 12px}.sec a.text-link{text-decoration:underline;text-underline-offset:4px}.sec h2 .g{color:var(--gold-hd)}.ch-t{font-size:16px}.ch-t .en{font-size:14px;display:block;margin-top:4px}.ch-n{font-size:14px}.ch-body{padding:10px 18px 18px}.ch-body ul{padding-left:21px;margin:10px 0;line-height:1.85}.ch-body li+li{margin-top:6px}
+.check-form{display:flex;flex-direction:column;gap:12px;margin-top:20px}.question{margin:0;border:1px solid var(--line);border-radius:var(--r-md);padding:18px;background:var(--card);min-width:0}.question legend{float:left;width:100%;font-weight:700;color:var(--ink);font-size:16px;line-height:1.6;margin-bottom:7px}.question .q-help{clear:both;display:block;font-size:14px;color:var(--dim);line-height:1.75;margin-bottom:13px}.question details{clear:both;font-size:14px;margin-bottom:12px;color:var(--dim)}.question details summary{cursor:pointer;color:var(--gold-tx);padding:4px 0}.question details p{margin-top:7px}.options{display:flex;gap:8px;clear:both;flex-wrap:wrap}.option{position:relative;display:flex;flex:1;min-width:82px}.option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.option span{display:block;width:100%;text-align:center;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 12px;min-height:46px;font-weight:500;font-size:15px;transition:background .18s,border-color .18s}.option input:checked+span{background:#F8E8CB;border-color:var(--gold);color:#7d4a0d;box-shadow:inset 0 0 0 1px var(--gold)}.option input:focus-visible+span{outline:3px solid var(--gold-tx);outline-offset:3px}.action-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:11px 22px;border-radius:var(--pill);border:1px solid var(--gold);background:var(--gold);color:#241806;font-weight:700;cursor:pointer;line-height:1.5;transition:transform .18s,box-shadow .18s;box-shadow:0 5px 14px rgba(157,104,30,.13)}.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(157,104,30,.2)}.btn.secondary{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:none}.btn.small{font-size:14px;padding:8px 16px;min-height:44px}.answer{margin-top:20px;border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);background:#fff;padding:20px}.answer[hidden]{display:none}.answer h3{margin:0 0 10px;font-size:20px}.answer ul{padding-left:21px;margin-top:10px}.answer li+li{margin-top:5px}.answer .result-kicker{font-size:14px;color:var(--gold-tx);font-weight:700;margin-bottom:4px}.result-link{display:inline-flex;margin-top:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.question.missing{border-color:#B1431F}.question.missing legend{color:#9a3920}.empty-msg{color:#9a3920;font-size:14px;width:100%;margin:0}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;margin-top:18px}.table-scroll table{width:100%;border-collapse:collapse;font-size:15px;min-width:550px}.table-scroll th,.table-scroll td{text-align:left;vertical-align:top;padding:15px 16px;border-bottom:1px solid var(--line);line-height:1.75}.table-scroll th{background:rgba(212,144,42,.09);color:var(--gold-tx);font-weight:700}.table-scroll tr:last-child td{border:0}.table-scroll td:first-child{font-weight:700;width:28%}.table-scroll b{color:var(--gold-tx)}.table-caption{font-size:14px;color:var(--dim);margin-top:8px}.time-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.time-item{padding:19px 9px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r-md);text-align:center}.time-number{color:var(--gold-hd);font:800 29px/1.3 Inter,sans-serif}.time-number small{font:700 16px var(--sans);margin-left:3px}.time-label{font-size:14px;color:var(--dim);margin-top:8px}.steps{list-style:none;display:grid;gap:12px;margin:20px 0}.steps li{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:18px;display:flex;gap:14px;align-items:flex-start}.step-num{width:30px;height:30px;border-radius:9px;background:rgba(212,144,42,.13);color:var(--gold-tx);display:grid;place-items:center;flex-shrink:0;font:700 15px Inter}.steps h3{font-family:var(--sans);font-size:16px;margin:0 0 4px}.steps p{font-size:15px;color:var(--dim)}.cklist{margin-top:12px}.ck{min-height:48px;padding:12px 0}.ck input{width:22px;height:22px;border-color:#b68b50}.ck input:checked::after{left:6px;top:2px}.ck input:checked+span{text-decoration:none;color:var(--gold-tx)}.check-count{font-size:14px;color:var(--dim);margin:10px 0}
+.template-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px;color:var(--dim)}.field label{font-weight:700;color:var(--ink)}.field input,.field select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #c9c3b8;border-radius:11px;background:#fff;color:var(--ink);font-size:16px}.field select{appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%236d6a62' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}.field.full{grid-column:1/-1}.copy-card{background:var(--code);border:1px solid var(--gold);border-radius:var(--r-md);padding:20px;margin-top:18px;box-shadow:0 10px 28px rgba(120,90,30,.10)}.copy-head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}.copy-head h3{color:var(--gold-bright);font:700 15px var(--sans);margin:0}.copy-text{color:#f1eee6;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans)}.copy-footnote{font-size:14px;color:#bfb7a6;margin-top:14px}.manual-copy{width:100%;min-height:200px;margin-top:14px;border-radius:10px;padding:14px;background:#fff;color:#28231e}.manual-copy[hidden]{display:none}.copy-status{font-size:14px;color:var(--gold-tx);min-height:24px;margin-top:8px}.source-list{list-style:none;display:grid;gap:12px;margin-top:20px}.source-list a{display:block;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;padding:17px 18px;color:var(--ink)}.source-list strong{font-size:16px;display:block}.source-list span{display:block;font-size:14px;color:var(--dim);margin-top:5px;line-height:1.7}.source-list a:hover{border-color:var(--gold)}.source-list .domain{color:var(--gold-tx);font-family:Inter,var(--sans);font-size:13px}.inst h2{font-size:27px}.inst .lead{font-size:17px}.skbtn{font-size:16px;padding:14px 24px;min-height:48px}.fc-card p{font-size:14px}.fc-card .k{letter-spacing:.1em}.fc-card a{font-size:15px}.fc-pill{font-size:15px}.hidden{display:none!important}
+@media(max-width:600px){.hero h1{font-size:30px}.hero{padding-top:32px}.sec h2,.inst h2{font-size:24px}.template-fields{grid-template-columns:1fr}.field.full{grid-column:auto}.time-number{font-size:26px}.question{padding:16px}.copy-card{padding:17px}.copy-head{align-items:flex-start}.option span{padding:10px 8px}.mid-intro .slogan{font-size:16px}.action-row>.btn{flex:1}.table-scroll table{min-width:530px}.sec,.inst{padding-top:32px;padding-bottom:32px}.footer{padding-bottom:30px}.update{font-size:13px}.source-list a{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{.float-cta,.glow,.action-row,.copy-head button,.template-fields,.btn-wrap,.toast,.skip{display:none!important}body{background:white;padding-bottom:0}.wrap{max-width:none}.hero,.sec,.inst{padding:18px 0}.question,.copy-card,.steps li{break-inside:avoid}.copy-card{background:#fff;color:#000}.copy-text{color:#000}details.ch>*{display:block!important}.source-list a{border:0}.monogram{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#s-check">跳到資格檢查</a>
+<div class="glow" aria-hidden="true"><div class="g1"></div><div class="g2"></div></div>
+<aside class="float-cta" id="float-cta" aria-label="快速取得開口範本">
+ <a class="fc-pill" href="#s-copy">複製跟公司開口的範本</a>
+ <div class="fc-card"><div class="k">先把需求說清楚</div><h4>想提早接孩子<br><span class="g">從跟公司聊聊開始</span></h4><p>填好接送時段，就能複製一段給主管或人資的訊息</p><a href="#s-copy">取得開口範本</a></div>
+</aside>
+<main class="wrap">
+<header class="hero">
+ <p class="kicker">美麗K媽 · 家庭育兒</p>
+ <h1>2027 育兒減工時<br><span class="g">申請懶人包</span></h1>
+ <p class="h-sub"><span class="nw">資格檢查、補助重點、開口範本</span><br>幫你整理在一起</p>
+ <div class="update"><span>2027/1/1 起實施</span><span>2026/12/1 整理</span></div>
+ <p class="hero-sub">孩子放學的時間，常常比爸媽下班還早<br>想安排少上1小時班、薪水照領，先看自己適不適用，再和公司討論接送時段</p>
+ <div class="lead-note"><p><strong><span class="nw">這項措施需要公司同意</span><br><span class="nw">補助也由公司申請</span></strong></p><p>公司先照發薪資，再依規定向政府申請補助，員工不用自己向政府請領</p></div>
+ <div class="mid-intro"><div class="who"><div class="monogram" aria-hidden="true">K</div><div><div class="nm">美麗K媽</div><div class="tt2">家庭育兒｜@lovekaren0316</div></div></div><p class="slogan">記錄一個媽媽，把<span class="g">賺錢、變美、好好生活</span>同時做到</p><div class="proof"><div class="num"><div class="d">這頁幫你整理</div><div class="v">先檢查，再開口</div></div><div class="txt">把接送需求說清楚<br>也把公司需要的官方資料備好</div></div></div>
+ <nav class="toc" aria-label="頁內目錄"><p class="tt">這頁有</p><ul><li><a href="#s-check">資格快速檢查</a></li><li><a href="#s-money">補助重點</a></li><li><a href="#s-time">實施條件</a></li><li><a href="#s-copy">開口範本</a></li><li><a href="#s-apply">申請步驟</a></li><li><a href="#s-sources">官方連結</a></li></ul></nav>
+</header>
+
+<section class="sec" id="s-check" aria-labelledby="check-heading">
+ <div class="sec-tag">先確認基本條件</div><h2 id="check-heading">你能不能用<br><span class="g">先做資格快速檢查</span></h2>
+ <p>選出目前的情況，還不知道的就選「待確認」<br>結果會幫你列出下一步要問公司什麼</p>
+ <form id="eligibility" class="check-form" novalidate>
+ <fieldset class="question" data-key="child"><legend>你正在撫育12歲以下的孩子嗎？</legend><span class="q-help">這項方案以有子女照顧需求的受僱者為對象</span><div class="options"><label class="option"><input type="radio" name="child" value="yes"><span>是</span></label><label class="option"><input type="radio" name="child" value="no"><span>否</span></label><label class="option"><input type="radio" name="child" value="unknown"><span>待確認</span></label></div></fieldset>
+ <fieldset class="question" data-key="fulltime"><legend>你目前是全時工作者嗎？</legend><span class="q-help">部分工時工作者不在這項薪資補助的適用範圍內</span><div class="options"><label class="option"><input type="radio" name="fulltime" value="yes"><span>是</span></label><label class="option"><input type="radio" name="fulltime" value="no"><span>否</span></label><label class="option"><input type="radio" name="fulltime" value="unknown"><span>待確認</span></label></div></fieldset>
+ <fieldset class="question" data-key="employer"><legend>你的任職單位在適用範圍內嗎？</legend><span class="q-help">須為適用《性別平等工作法》的事業單位，薪資補助不分公司規模</span><details><summary>哪些單位適用？</summary><p>公立學校、政府機關（構）及國營事業機構不適用本獎補助方案<br>私立學校、社團法人、財團法人、協會、基金會與公立醫院，符合條件者可申請，公立醫院不宜直接歸入排除名單</p></details><div class="options"><label class="option"><input type="radio" name="employer" value="yes"><span>適用</span></label><label class="option"><input type="radio" name="employer" value="no"><span>不適用</span></label><label class="option"><input type="radio" name="employer" value="unknown"><span>待確認</span></label></div></fieldset>
+ <fieldset class="question" data-key="identity"><legend>你符合方案的國籍或居留身分條件嗎？</legend><span class="q-help">本國籍受僱者適用，部分外籍配偶也在範圍內</span><details><summary>查看身分條件</summary><p>包括具本國籍者、與在臺設有戶籍的國民結婚之外國人、大陸地區人民、香港或澳門居民<br>前述外籍配偶如離婚或配偶死亡，依法得繼續在臺居留工作者，也屬方案列出的對象</p></details><div class="options"><label class="option"><input type="radio" name="identity" value="yes"><span>符合</span></label><label class="option"><input type="radio" name="identity" value="no"><span>不符合</span></label><label class="option"><input type="radio" name="identity" value="unknown"><span>待確認</span></label></div></fieldset>
+ <fieldset class="question" data-key="agreement"><legend>公司同意減少工時，而且薪水照給嗎？</legend><span class="q-help">這項獎補助措施需要勞資討論，公司尚未同意時，可以先用下方範本提出需求</span><div class="options"><label class="option"><input type="radio" name="agreement" value="yes"><span>已同意</span></label><label class="option"><input type="radio" name="agreement" value="no"><span>尚未同意</span></label><label class="option"><input type="radio" name="agreement" value="unknown"><span>還沒問過</span></label></div></fieldset>
+ <fieldset class="question" data-key="schedule"><legend>預計安排符合減時與天數條件嗎？</legend><span class="q-help">每個實施日至少減少連續1小時、每月至少10天、累計至少3個月，減少總時數至少30小時，月份不用連續</span><div class="options"><label class="option"><input type="radio" name="schedule" value="yes"><span>符合</span></label><label class="option"><input type="radio" name="schedule" value="no"><span>尚未符合</span></label><label class="option"><input type="radio" name="schedule" value="unknown"><span>還沒安排</span></label></div></fieldset>
+ <div class="action-row"><button class="btn" type="submit">查看檢查結果</button><button class="btn secondary" type="reset">重新填寫</button><p class="empty-msg" id="check-error" role="alert" hidden></p></div>
+ </form>
+ <details class="ch" style="margin-top:16px"><summary><span class="ch-t">公司申請前，還要核對這兩個補助限制</span><span class="ch-mk" aria-hidden="true"></span></summary><div class="ch-body"><ul><li>申請減時薪資等補助的受僱者，如為事業單位負責人的配偶、直系血親或三親等內旁系血親，屬要點列出的不予發給情形</li><li>領取期間不得重複領取其他政府機關同一性質的補助、津貼或獎勵</li></ul><p>若有親屬或其他補助情況，先請人資向受理機關確認</p></div></details>
+ <div class="answer" id="check-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+ <p class="subnote">這是申請前的自我檢查，實際資格仍由公司與受理機關依規定確認<br>選項只用於本頁運算，重新整理後會清除</p>
+</section>
+
+<section class="sec" id="s-money" aria-labelledby="money-heading">
+ <div class="sec-tag">錢由誰付、補多少</div><h2 id="money-heading">薪水照給<br><span class="g">補助由公司申請</span></h2>
+ <p>公司先支付減少工時期間的薪資，或先發給職代津貼，再依規定申請補助</p>
+ <div class="table-scroll" role="region" aria-label="補助金額總表，可向右捲動" tabindex="0"><table><thead><tr><th scope="col">補助項目</th><th scope="col">補助怎麼算</th><th scope="col">上限與提醒</th></tr></thead><tbody><tr><td>減少工時薪資補助</td><td>按每日減少1小時、公司實際照給的薪資核實補助</td><td>每名員工每年最高<b>45,000元</b><br>每家企業每年最高<b>135萬元</b></td></tr><tr><td>職務代理津貼補助</td><td>依代理的日數或時數計算<br>按日<b>800元</b><br>按時每小時<b>100元</b></td><td>每名職代每月最高<b>17,600元</b><br>公司實際支付較少時，依實付金額補助</td></tr></tbody></table></div>
+ <p class="table-caption">手機可左右滑動表格，查看完整內容</p>
+ <div class="lead-note"><p><strong>代理1小時，就按1小時計算</strong></p><p>例如同事幫你代理減少的1小時，公司實際發給100元職代津貼，符合其他條件時，該時段可申請100元補助</p></div>
+ <div class="acc"><details class="ch"><summary><span class="ch-t">月薪超過9萬元就不能用嗎？</span><span class="ch-mk" aria-hidden="true"></span></summary><div class="ch-body"><p>本方案沒有把月薪9萬元列為申請資格門檻<br>實際薪資、減少工時天數與年度補助上限，會影響公司可以申請的補助金額</p><p>每名員工每年45,000元是政府對公司的補助上限，和公司承諾照發薪資是兩件事，應先把安排談清楚</p></div></details><details class="ch"><summary><span class="ch-t">兩位同事一起代理，可以各領800元嗎？</span><span class="ch-mk" aria-hidden="true"></span></summary><div class="ch-body"><p>同一請假日或同一時段的補助，不會因代理人數增加而加倍<br>公司可依工作分攤情形分配津貼，仍須按實際給付及補助標準核算</p></div></details></div>
+</section>
+
+<section class="sec" id="s-time" aria-labelledby="time-heading">
+ <div class="sec-tag">實施天數與時間</div><h2 id="time-heading">不用天天都減<br><span class="g">這幾個條件要一起看</span></h2>
+ <p>每個實施日減少至少1小時、薪資照給，並符合以下條件</p>
+ <div class="time-row"><div class="time-item"><div class="time-number">10<small>天</small></div><p class="time-label">每月實施至少</p></div><div class="time-item"><div class="time-number">3<small>個月</small></div><p class="time-label">累計實施至少</p></div><div class="time-item"><div class="time-number">30<small>小時</small></div><p class="time-label">減少總時數至少</p></div></div>
+ <div class="acc" style="margin-top:20px"><details class="ch" open><summary><span class="ch-t">月份可以不連續<span class="en">各實施月份仍須至少10天</span></span><span class="ch-mk" aria-hidden="true"></span></summary><div class="ch-body"><p>例如1月、3月、5月各實施10天，每天減少1小時，便達到累計3個月、合計30小時的時間門檻，仍須同時符合其他資格</p></div></details><details class="ch"><summary><span class="ch-t">晚到30分鐘、早走30分鐘可以嗎？</span><span class="ch-mk" aria-hidden="true"></span></summary><div class="ch-body"><p>依官方問答，減少時間應以連續至少1小時為原則，不能把它拆成延後幾分鐘上班、再提早幾分鐘下班</p></div></details><details class="ch"><summary><span class="ch-t">公司本來一天上7小時，也能安排嗎？</span><span class="ch-mk" aria-hidden="true"></span></summary><div class="ch-body"><p>全時工作的正常工時本來就是每日7小時或7.5小時，若確有育兒減少1小時的需求，且符合其他條件，也可以由公司提出申請</p></div></details></div>
+</section>
+
+<section class="sec" id="s-copy" aria-labelledby="copy-heading">
+ <div class="sec-tag">可以直接複製的訊息</div><h2 id="copy-heading">不知道怎麼開口<br><span class="g">先把需求寫清楚</span></h2>
+ <p>填入你預計的安排，範本會自動帶入<br>日期和時段先用暫定的也可以，細節再和公司討論</p>
+ <div class="template-fields"><div class="field"><label for="recipient">想傳給誰</label><select id="recipient"><option value="主管">主管</option><option value="人資">人資</option></select></div><div class="field"><label for="start-month">預計開始時間</label><input id="start-month" type="text" maxlength="30" placeholder="例如 2027年1月" autocomplete="off"></div><div class="field full"><label for="care-time">需要接送或照顧的時段</label><input id="care-time" type="text" maxlength="80" placeholder="例如 下午4點到5點，需要接孩子放學" autocomplete="off"></div><div class="field full"><label for="work-plan">想討論的工作安排</label><input id="work-plan" type="text" maxlength="100" placeholder="例如 提早1小時下班，每月至少10個工作日" autocomplete="off"></div></div>
+ <div class="copy-card"><div class="copy-head"><h3>跟主管／人資開口</h3><button class="btn small" id="copy-main" type="button">複製範本</button></div><pre class="copy-text" id="message-main"></pre><p class="copy-footnote">複製後可以再調整成你平常的語氣</p></div><p class="copy-status" id="copy-main-status" role="status" aria-live="polite"></p>
+ <details class="ch"><summary><span class="ch-t">對方想看資料，再補這一段</span><span class="ch-mk" aria-hidden="true"></span></summary><div class="ch-body"><div class="copy-card"><div class="copy-head"><h3>附官方資料的補充訊息</h3><button class="btn small" id="copy-official" type="button">複製資料</button></div><pre class="copy-text" id="message-official">我把勞動部的公告與問答整理在下面，方便公司評估
+
+這項措施自2027年1月1日起實施，需要公司同意減少工時且薪資照給，再由公司依規定申請補助
+
+勞動部公告
+https://www.mol.gov.tw/1607/1632/1633/101248/post
+
+官方要點與申請表格
+https://www.mol.gov.tw/1607/28162/28166/90735/101218/post
+
+我也願意一起討論交接與代理安排，讓工作能順利銜接</pre></div><p class="copy-status" id="copy-official-status" role="status" aria-live="polite"></p></div></details>
+ <p class="subnote">填寫內容只在本頁產生範本，按複製後再由你選擇傳給誰</p>
+</section>
+
+<section class="sec" id="s-apply" aria-labelledby="apply-heading">
+ <div class="sec-tag">從討論到公司申請</div><h2 id="apply-heading">先談好安排<br><span class="g">再由公司準備資料</span></h2>
+ <ol class="steps"><li><span class="step-num" aria-hidden="true">1</span><div><h3>員工先提出照顧需求</h3><p>說明需要接送的時段、預計開始時間，以及想討論的減時方式</p></div></li><li><span class="step-num" aria-hidden="true">2</span><div><h3>和公司確認薪資與工作交接</h3><p>把實施日期、連續減少時間、薪資照給與代理方式談清楚，留下書面紀錄方便雙方確認</p></div></li><li><span class="step-num" aria-hidden="true">3</span><div><h3>公司先給付，再提出申請</h3><p>符合實施條件後，公司透過官方系統線上申請，或依規定採紙本寄送，由地方政府審查</p></div></li></ol>
+ <h3>可以先備好的清單</h3>
+ <div class="cklist" id="prep-list"><label class="ck"><input type="checkbox"><span>和公司確認員工及單位的適用資格</span></label><label class="ck"><input type="checkbox"><span>列出預計實施的日期與每天減少的時段</span></label><label class="ck"><input type="checkbox"><span>確認薪資照給，並保留約定與出勤紀錄</span></label><label class="ck"><input type="checkbox"><span>如有職代，確認指定人員及津貼實際給付</span></label><label class="ck"><input type="checkbox"><span>由公司備妥申請書、給付收據與受僱者名冊</span></label></div>
+ <p class="check-count" id="prep-progress" role="status">已確認0項／共5項</p>
+ <div class="tipline">正式申請附件以勞動部要點、附表及地方受理機關要求為準<br>首次撥款須待116年度預算完成法定程序後辦理</div>
+</section>
+
+<section class="sec" id="s-sources" aria-labelledby="sources-heading">
+ <div class="sec-tag">官方資料與申請入口</div><h2 id="sources-heading">需要轉給公司<br><span class="g">直接看這幾個連結</span></h2>
+ <p>資料整理日期：2026年12月1日（台灣時間）</p>
+ <ul class="source-list"><li><a href="https://www.mol.gov.tw/1607/1632/1633/101248/post" target="_blank" rel="noopener noreferrer"><strong>勞動部政策公告</strong><span>確認實施日期、三大補助與企業配套</span><span class="domain">mol.gov.tw</span></a></li><li><a href="https://www.mol.gov.tw/1607/28162/28166/90735/101218/post" target="_blank" rel="noopener noreferrer"><strong>獎勵補助要點與申請表格</strong><span>公司備件時，可從這裡下載官方文件</span><span class="domain">mol.gov.tw</span></a></li><li><a href="https://www.mol.gov.tw/media/y3jjfmri/%E5%8F%8B%E5%96%84%E8%81%B7%E5%A0%B4%E8%82%B2%E5%85%92%E5%BD%88%E6%80%A7%E5%B7%A5%E4%BD%9C%E5%AE%89%E6%8E%92%E6%8E%AA%E6%96%BD-q-a.pdf?mediaDL=true" target="_blank" rel="noopener noreferrer"><strong>勞動部官方問答 PDF</strong><span>查看雇主同意、適用身分、實施月份與職代計算方式</span><span class="domain">mol.gov.tw</span></a></li><li><a href="https://workcare.mol.gov.tw" target="_blank" rel="noopener noreferrer"><strong>友善職場育兒補助系統</strong><span>公告列明自2027年1月1日起受理，由公司線上申請，開放前可先看公告與表格</span><span class="domain">workcare.mol.gov.tw</span></a></li></ul>
+ <div class="tipline">這頁是依官方資料整理的申請前參考<br>實際資格、金額、受理及撥款時程，以主管機關最新公告與審查結果為準</div>
+</section>
+
+<section class="inst" id="institute">
+ <div class="kk">寫給每天趕著接孩子的爸媽</div><h2>先把需求說清楚<br><span class="g">接孩子就能少趕一點</span></h2>
+ <p class="lead">把這頁存起來<br>也轉給另一半一起討論接送安排</p>
+ <div class="founder"><p>每個家庭的工作與照顧時間都不同<br>先確認資格，再和公司找出能配合的方式</p><p>更多育兒資訊，我會在IG整理給你</p></div>
+ <div class="btn-wrap"><a class="skbtn" href="https://www.instagram.com/lovekaren0316/" target="_blank" rel="noopener noreferrer">追蹤 @lovekaren0316</a><p class="btn-note">美麗K媽，陪你把家庭與生活慢慢安排好</p></div>
+</section>
+<footer class="footer"><p class="fa">美麗K媽 @lovekaren0316</p><p class="fc">2027 育兒減工時申請懶人包<br>資料整理至2026/12/1，實際規定以勞動部公告為準</p></footer>
+</main>
+<script>
+'use strict';
+const keys=['child','fulltime','employer','identity','agreement','schedule'];
+const todo={child:'確認子女年齡與實際照顧需求',fulltime:'向人資確認你的全時工作身分',employer:'請公司確認單位是否在方案適用範圍內',identity:'請人資確認你的國籍或居留身分是否符合方案',agreement:'和公司確認減少工時、薪資照給與工作交接',schedule:'排出每月天數、每天連續減少時間及累計月份'};
+function assessEligibility(values){
+ const missing=keys.filter(k=>!values[k]);
+ if(missing.length)return{kind:'incomplete',missing};
+ const blocked=['child','fulltime','employer','identity'].filter(k=>values[k]==='no');
+ const pending=keys.filter(k=>values[k]!=='yes');
+ if(blocked.length)return{kind:'blocked',pending,blocked};
+ if(pending.length)return{kind:'pending',pending};
+ return{kind:'ready',pending:[]};
+}
+const form=document.getElementById('eligibility');
+const result=document.getElementById('check-result');
+const error=document.getElementById('check-error');
+function paragraph(text){const p=document.createElement('p');p.textContent=text;return p}
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const values=Object.fromEntries(new FormData(form));
+ const answer=assessEligibility(values);
+ document.querySelectorAll('.question').forEach(el=>el.classList.remove('missing'));
+ error.hidden=true;
+ if(answer.kind==='incomplete'){
+  result.hidden=true;error.hidden=false;error.textContent='還有'+answer.missing.length+'題沒選，暫時不知道可以選「待確認」';
+  answer.missing.forEach(k=>form.querySelector('[data-key="'+k+'"]').classList.add('missing'));
+  form.querySelector('[data-key="'+answer.missing[0]+'"] input').focus();return;
+ }
+ result.replaceChildren();
+ const kicker=paragraph('你的檢查結果');kicker.className='result-kicker';result.append(kicker);
+ const title=document.createElement('h3');
+ if(answer.kind==='ready'){
+  title.textContent='基本條件看起來符合，可以和公司確認申請安排';result.append(title,paragraph('接著請公司核對親屬關係、同質補助等限制，以及出勤、薪資資料與正式文件，再依實施情形提出申請'));
+ }else{
+  title.textContent=answer.kind==='blocked'?'目前有基本條件不符合，需要先向公司確認':'還有幾件事要確認，可以先和公司聊聊';
+  result.append(title,paragraph('以下是你目前需要確認的項目：'));
+  const list=document.createElement('ul');answer.pending.forEach(k=>{const li=document.createElement('li');li.textContent=todo[k];list.append(li)});result.append(list);
+ }
+ result.append(paragraph('這是依你填寫的資訊整理下一步，實際適用與核定仍由公司及受理機關確認'));
+ const a=document.createElement('a');a.href='#s-copy';a.className='result-link';a.textContent='查看跟公司開口的範本';result.append(a);
+ result.hidden=false;result.focus({preventScroll:true});result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+});
+form.addEventListener('reset',()=>{result.hidden=true;result.replaceChildren();error.hidden=true;document.querySelectorAll('.question').forEach(el=>el.classList.remove('missing'))});
+form.addEventListener('change',event=>{const q=event.target.closest('.question');if(q)q.classList.remove('missing');if(!result.hidden){result.hidden=true;result.replaceChildren()}});
+function updateMessage(){
+ const recipient=document.getElementById('recipient').value;
+ const start=document.getElementById('start-month').value.trim()||'［預計開始時間］';
+ const care=document.getElementById('care-time').value.trim()||'［需要接送或照顧孩子的時段］';
+ const plan=document.getElementById('work-plan').value.trim()||'［希望討論的減時與工作安排］';
+ document.getElementById('message-main').textContent=recipient+'您好\n\n我想和您討論育兒減少工時的安排\n目前因為孩子有接送或照顧需求，需要配合的時段是：'+care+'\n\n我預計從'+start+'開始，希望討論的方式是：'+plan+'\n\n我看到勞動部自2027年1月1日起推出相關獎補助措施，公司同意減少工時並照給薪資、符合條件後，可以由公司申請薪資補助\n\n想請問公司能否一起評估適用資格與實施方式？我也願意先整理工作交接、代理安排，和團隊找出可以配合的方式\n\n謝謝您';
+ document.getElementById('copy-main-status').textContent='';
+}
+document.querySelectorAll('.template-fields input,.template-fields select').forEach(el=>{el.addEventListener('input',updateMessage);el.addEventListener('change',updateMessage)});updateMessage();
+function fallbackCopy(text){
+ const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.append(area);area.focus();area.select();area.setSelectionRange(0,area.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}area.remove();return ok;
+}
+async function copyText(id,buttonId,statusId){
+ const text=document.getElementById(id).textContent;const button=document.getElementById(buttonId);const status=document.getElementById(statusId);let ok=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}else{ok=fallbackCopy(text)}}catch(e){ok=fallbackCopy(text)}
+ if(ok){button.textContent='已複製';status.textContent='已複製，可以貼到訊息裡再調整';setTimeout(()=>{button.textContent=buttonId==='copy-main'?'複製範本':'複製資料'},2200)}
+ else{status.textContent='這個瀏覽器無法自動複製，請長按下方文字全選複製';let area=document.getElementById(id+'-manual');if(!area){area=document.createElement('textarea');area.id=id+'-manual';area.className='manual-copy';area.readOnly=true;area.setAttribute('aria-label','可手動複製的訊息');status.after(area)}area.value=text;area.hidden=false;area.focus();area.select()}
+}
+document.getElementById('copy-main').addEventListener('click',()=>copyText('message-main','copy-main','copy-main-status'));
+document.getElementById('copy-official').addEventListener('click',()=>copyText('message-official','copy-official','copy-official-status'));
+document.getElementById('prep-list').addEventListener('change',()=>{const total=document.querySelectorAll('#prep-list input').length;const done=document.querySelectorAll('#prep-list input:checked').length;document.getElementById('prep-progress').textContent='已確認'+done+'項／共'+total+'項'});
+document.addEventListener('click',event=>{const link=event.target.closest('a[href^="#"]');if(!link)return;const target=document.getElementById(link.getAttribute('href').slice(1));if(!target)return;event.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+if('IntersectionObserver'in window){new IntersectionObserver(entries=>{document.getElementById('float-cta').classList.toggle('hide',entries[0].isIntersecting)},{threshold:.05}).observe(document.getElementById('institute'))}
+</script>
+</body>
+</html>
