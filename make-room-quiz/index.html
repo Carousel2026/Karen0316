@@ -363,4 +363,20 @@ body { overflow-x: clip; }
  }));
  function openFromHash() {
   const match = location.hash.match(/^#(?:answer-|result-)?([ABCD])$/i);
-  if (match
+  if (match) openCard(match[1].toUpperCase(), true, false);
+ }
+ openFromHash();
+ addEventListener('hashchange', openFromHash);
+ document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+  const status = document.getElementById(button.getAttribute('aria-describedby'));
+  try {
+   await navigator.clipboard.writeText(button.dataset.copy);
+   button.textContent = '已複製';
+   button.classList.add('done');
+   status.textContent = '已複製 Karen，可在結帳時貼上';
+  } catch (error) {
+   status.textContent = '可長按上方 Karen，手動複製折扣碼';
+  }
+ }));
+})();
+</script></body></html>
