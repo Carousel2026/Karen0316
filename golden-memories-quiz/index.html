@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F2E6D2"><meta name="description" content="從積木、圍裙、身高記號與布偶選一個，看看你最想留住哪一種親子回憶。"><title>你最想留住哪一種親子回憶？｜K 媽心理小測驗</title><style>
+@charset "utf-8";
+
+:root { --skin-primary: #B5764A; --skin-accent: #D0A06B; --skin-highlight: #E7C79A; --skin-ink: #3A2717; --skin-cream: #FFFBF4; --skin-bg: #F2E6D2; --skin-warm: #DFC7A0; --skin-white: #3A281B; --shadow-sm: 4px 4px 0 var(--skin-ink); --shadow-md: 7px 7px 0 var(--skin-ink); --shadow-lg: 11px 11px 0 var(--skin-ink); --border-thick: 3px solid var(--skin-warm); --border-medium: 2px solid var(--skin-warm); --radius-md: 16px; --radius-lg: 24px; --radius-pill: 50px; --ease-bounce: 400ms cubic-bezier(0.34,1.56,0.64,1); --serif: "Noto Serif TC",serif; --sans: "Noto Sans TC","Inter",sans-serif; }
+
+* { margin: 0px; padding: 0px; box-sizing: border-box; }
+
+body { background: rgb(242, 230, 210); font-family: var(--sans); color: var(--skin-white); line-height: 1.8; overflow-x: hidden; }
+
+.wrap { max-width: 680px; margin: 0px auto; position: relative; background: var(--skin-bg); }
+
+.blob { position: absolute; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; animation: 8s ease-in-out 0s infinite normal none running morph; opacity: 0.3; z-index: 0; pointer-events: none; filter: blur(6px); }
+
+.blob--1 { width: min(70vw, 420px); height: min(70vw, 420px); background: linear-gradient(135deg, rgb(181, 118, 74), rgb(208, 160, 107)); top: -6%; right: -16%; }
+
+.blob--2 { width: min(60vw, 360px); height: min(60vw, 360px); background: linear-gradient(135deg, rgb(208, 160, 107), rgb(223, 199, 160)); bottom: 8%; left: -18%; animation-delay: -4s; }
+
+@keyframes morph { 
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 40%; }
+  50% { border-radius: 50% 60% 30% 70% / 30% 40% 70% 60%; }
+  75% { border-radius: 60% 30% 60% 40% / 70% 50% 40% 30%; }
+}
+
+.skin-mark { background: var(--skin-highlight); color: rgb(58, 40, 27); padding: 0.08em 0.35em; border-radius: 5px; display: inline-block; box-decoration-break: clone; }
+
+.fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.6s, transform 0.6s; }
+
+.fade-up.visible { opacity: 1; transform: translateY(0px); }
+
+.hero { position: relative; z-index: 1; padding: 62px 28px 44px; text-align: center; }
+
+.hero-tag { display: inline-block; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-medium); border-radius: var(--radius-pill); padding: 6px 16px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+
+.hero-title { font-family: var(--serif); font-weight: 900; font-size: 28px; line-height: 1.5; color: var(--skin-white); }
+
+.hero-sub { margin-top: 16px; font-size: 14px; color: rgba(58, 40, 27, 0.62); line-height: 1.85; }
+
+.section { position: relative; z-index: 1; padding: 34px 28px; }
+
+.section-label { display: inline-block; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-medium); border-radius: var(--radius-pill); padding: 4px 14px; font-size: 12px; font-weight: 700; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+
+.quiz-q { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.6; margin-bottom: 8px; }
+
+.quiz-sub { font-size: 14px; color: rgba(58, 40, 27, 0.55); margin-bottom: 26px; font-weight: 500; }
+
+.opt { background: var(--skin-cream); border: var(--border-thick); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 18px 20px; margin-bottom: 18px; cursor: pointer; transition: transform var(--ease-bounce), box-shadow var(--ease-bounce); }
+
+.opt:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-md); }
+
+.opt.active { box-shadow: var(--shadow-md); }
+
+.opt-head { display: flex; align-items: center; gap: 14px; font-size: 16.5px; font-weight: 700; }
+
+.opt-letter { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--skin-highlight); color: rgb(58, 40, 27); border: var(--border-medium); border-radius: 50%; font-family: Inter; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+
+.opt-result { max-height: 0px; overflow: hidden; transition: max-height 0.5s, margin 0.3s, padding 0.3s; }
+
+.res-reveal { font-family: var(--serif); font-size: 17px; font-weight: 900; color: var(--skin-primary); margin-bottom: 16px; }
+
+.res-reveal span { color: rgba(58, 40, 27, 0.55); font-family: var(--sans); font-size: 13px; font-weight: 700; }
+
+.opt.active .opt-result { max-height: 1800px; margin-top: 16px; padding-top: 16px; border-top: 2px dashed var(--skin-warm); }
+
+.res-blk { margin-bottom: 15px; }
+
+.res-h { font-size: 13px; font-weight: 700; color: var(--skin-primary); margin-bottom: 6px; letter-spacing: 0.03em; }
+
+.res-t { font-size: 14.5px; color: rgba(58, 40, 27, 0.9); line-height: 1.85; }
+
+.res-quote { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--skin-white); background: rgb(253, 245, 234); border-left: 4px solid var(--skin-primary); border-radius: 8px; padding: 12px 16px; margin-top: 10px; line-height: 1.8; }
+
+.gem { margin-top: 24px; padding-top: 20px; border-top: 2px dashed var(--skin-warm); }
+
+.gem-label { display: inline-block; background: var(--skin-highlight); color: rgb(58, 40, 27); border: var(--border-medium); border-radius: var(--radius-pill); padding: 3px 13px; font-size: 11.5px; font-weight: 700; margin-bottom: 13px; }
+
+.gem-intro { font-size: 14px; color: rgba(58, 40, 27, 0.78); line-height: 1.9; margin-bottom: 15px; }
+
+.gem-bridge { font-size: 14.5px; color: rgba(58, 40, 27, 0.92); line-height: 1.9; margin-bottom: 18px; padding-left: 13px; border-left: 3px solid var(--skin-highlight); font-weight: 500; }
+
+.gem-card { background: rgb(253, 245, 234); border: var(--border-medium); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 18px 20px; }
+
+.gem-head { display: flex; flex-direction: row-reverse; align-items: center; gap: 14px; }
+
+.gem-img-link { display: block; flex-shrink: 0; width: clamp(88px, 25vw, 108px); transition: transform var(--ease-bounce); }
+
+.gem-img-link:hover { transform: translate(-3px, -3px); }
+
+.gem-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: var(--border-medium); border-radius: 12px; background: var(--skin-warm); box-shadow: var(--shadow-sm); }
+
+@media (min-width: 640px) {
+  .gem-img-link { width: 216px; }
+}
+
+.gem-head-txt { min-width: 0px; flex: 1 1 0%; }
+
+.gem-name { font-family: var(--serif); font-size: 17.5px; font-weight: 900; color: var(--skin-primary); line-height: 1.5; }
+
+.gem-stones { font-size: 12px; color: rgba(58, 40, 27, 0.5); font-weight: 500; margin-top: 4px; line-height: 1.7; }
+
+.gem-why { font-size: 14px; color: rgba(58, 40, 27, 0.88); line-height: 1.85; margin: 13px 0px 17px; }
+
+.gem-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-medium); border-radius: var(--radius-pill); padding: 11px 28px; font-weight: 900; font-size: 14.5px; text-decoration: none; box-shadow: var(--shadow-sm); transition: transform var(--ease-bounce), box-shadow var(--ease-bounce); }
+
+.gem-btn:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-md); }
+
+.gem-code { margin-top: 14px; background: var(--skin-highlight); border: 2px dashed var(--skin-primary); border-radius: var(--radius-md); padding: 13px 17px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.gem-code-txt { font-size: 14px; color: var(--skin-ink); line-height: 1.75; font-weight: 500; }
+
+.gem-code-txt b { font-family: var(--serif); font-size: 16.5px; font-weight: 900; color: var(--skin-primary); letter-spacing: 0.08em; }
+
+.gem-code-btn { flex-shrink: 0; background: var(--skin-cream); color: var(--skin-primary); border: 2px solid var(--skin-primary); border-radius: var(--radius-pill); padding: 7px 17px; font-family: var(--sans); font-size: 12.5px; font-weight: 900; cursor: pointer; transition: transform var(--ease-bounce), background var(--ease-bounce); }
+
+.gem-code-btn:hover { transform: translate(-2px, -2px); }
+
+.gem-code-btn.done { background: var(--skin-primary); color: rgb(255, 255, 255); }
+
+.gem-more { margin-top: 18px; font-size: 13.5px; color: rgba(58, 40, 27, 0.62); font-weight: 500; line-height: 1.8; }
+
+.gem-more a { color: var(--skin-primary); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--skin-highlight); }
+
+.transition { text-align: center; padding: 14px 0px; position: relative; z-index: 1; }
+
+.transition-text { display: inline-block; background: var(--skin-cream); border: var(--border-medium); border-radius: var(--radius-pill); padding: 8px 20px; font-size: 14px; font-weight: 700; box-shadow: var(--shadow-sm); }
+
+.bridge { position: relative; z-index: 1; padding: 34px 28px; }
+
+.bridge-card { background: var(--skin-cream); border: var(--border-thick); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 28px 24px; }
+
+.bridge p { font-size: 15px; color: rgba(58, 40, 27, 0.88); line-height: 1.9; margin-bottom: 14px; }
+
+.bridge .em { font-family: var(--serif); font-size: 18px; font-weight: 900; line-height: 1.7; margin: 6px 0px 16px; }
+
+.intro { position: relative; z-index: 1; padding: 34px 28px; }
+
+.intro-card { background: rgb(253, 245, 234); border: var(--border-thick); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 26px 24px; }
+
+.intro-name { font-family: var(--serif); font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+
+.intro-text { font-size: 14.5px; color: rgba(58, 40, 27, 0.88); line-height: 1.9; }
+
+.cta { position: relative; z-index: 1; padding: 26px 28px 56px; text-align: center; }
+
+.cta-line { font-family: var(--serif); font-size: 21px; font-weight: 900; line-height: 1.6; margin-bottom: 10px; }
+
+.cta-sub { font-size: 14.5px; color: rgba(58, 40, 27, 0.55); margin-bottom: 26px; line-height: 1.8; font-weight: 500; }
+
+.skin-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-thick); border-radius: var(--radius-pill); padding: 16px 44px; font-weight: 900; font-size: 18px; box-shadow: var(--shadow-md); transition: transform var(--ease-bounce), box-shadow var(--ease-bounce); position: relative; overflow: hidden; cursor: pointer; text-decoration: none; }
+
+.skin-btn:hover { transform: translate(-4px, -4px); box-shadow: var(--shadow-lg); }
+
+.skin-btn::after { content: ""; position: absolute; top: 0px; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent); transform: skewX(-25deg); animation: 3s ease-in-out 0s infinite normal none running shine; }
+
+@keyframes shine { 
+  0% { left: -100%; }
+  20% { left: 150%; }
+  100% { left: 150%; }
+}
+
+.cta-note { margin-top: 16px; font-size: 12.5px; color: rgba(58, 40, 27, 0.5); font-weight: 500; }
+
+.footer { position: relative; z-index: 1; padding: 22px 28px 40px; text-align: center; }
+
+.footer-acc { font-style: italic; font-size: 14px; color: var(--skin-primary); font-weight: 700; }
+
+.side-cta { display: none; }
+
+@media (min-width: 1120px) {
+  .side-cta { display: block; position: fixed; top: 140px; right: max(20px, -560px + 50vw); width: 200px; z-index: 40; background: var(--skin-cream); border: var(--border-thick); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 18px 18px 20px; text-align: center; }
+  .side-cta .fk { font-family: var(--sans); font-size: 10px; letter-spacing: 0.14em; color: var(--skin-primary); font-weight: 700; margin-bottom: 8px; }
+  .side-cta h4 { font-family: var(--serif); font-size: 16px; font-weight: 900; color: var(--skin-white); line-height: 1.5; margin-bottom: 12px; }
+  .side-cta h4 .g { color: var(--skin-primary); }
+  .side-cta a { display: block; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-medium); border-radius: var(--radius-pill); padding: 11px 14px; font-weight: 900; font-size: 14px; text-decoration: none; box-shadow: var(--shadow-sm); transition: transform var(--ease-bounce); }
+  .side-cta a:hover { transform: translate(-2px, -2px); }
+}
+
+h2, h3 { font-size: inherit; }
+
+.option-button { border: 0px; background: none; color: inherit; font-family: inherit; width: 100%; text-align: left; cursor: pointer; padding: 0px; }
+
+.expand { margin-left: auto; color: var(--skin-primary); }
+
+.opt-result[hidden] { display: none; }
+
+.opt.active .opt-result { max-height: none; overflow: visible; }
+
+.opt-head:focus-visible, .gem-btn:focus-visible { outline: 3px solid var(--skin-primary); outline-offset: 6px; }
+
+.fade-up { opacity: 1; transform: none; }
+
+.hero-title { font-size: clamp(24px, 5vw, 30px); }
+
+.opt { cursor: default; }
+
+.gem-img { object-fit: cover; }
+
+@media (max-width: 400px) {
+  .hero, .section, .intro, .cta { padding-left: 20px; padding-right: 20px; }
+  .opt { padding: 18px 15px; }
+  .gem-card { padding: 16px; }
+  .gem-head { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: auto ease 0s 1 normal none running none !important; transition: none !important; }
+}
+
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+.wrap { width: 100%; }
+.opt-head { line-height: 1.65; }
+.option-button { min-height: 38px; }
+.option-button:focus-visible, a:focus-visible, .gem-code-btn:focus-visible { outline: 3px solid var(--skin-primary); outline-offset: 5px; border-radius: 6px; }
+.opt { scroll-margin-top: 20px; }
+.opt-result { transition: none; }
+.res-reveal { font-size: 19px; line-height: 1.7; }
+.res-intro { margin-bottom: 22px; }
+.res-t + .res-t { margin-top: 9px; }
+.res-blk { margin-bottom: 23px; }
+.res-h { font-size: 14px; }
+.gem-img { object-fit: contain; aspect-ratio: 4 / 5; background: #f4eee5; }
+.gem-why p + p { margin-top: 10px; }
+.gem-source { font-size: 11.5px; line-height: 1.8; color: #786958; margin-top: 14px; }
+.gem-code-txt { font-size: 12.5px; }
+.gem-code-txt code { font-size: 17px; font-family: inherit; font-weight: 800; }
+.coupon-status { font-size: 12px; color: #786958; margin-top: 8px; min-height: 22px; }
+.res-close { display: inline-block; border: 0; border-bottom: 1px solid var(--skin-warm); padding: 8px 0 2px; color: var(--skin-primary); background: transparent; font: inherit; font-size: 13px; cursor: pointer; margin-top: 20px; }
+.bridge-card p:last-child { margin-bottom: 0; }
+.intro-text a { color: var(--skin-primary); text-underline-offset: 4px; }
+.footer { padding-top: 5px; }
+.footer a { color: inherit; text-decoration: none; }
+.hero { padding-bottom: 40px; }
+.section { padding-top: 34px; }
+.hero-sub, .quiz-sub, .cta-sub { color: #7c6a57; }
+.cta-note { color: #7c6a57; line-height: 1.85; }
+@media (max-width: 400px) { .bridge { padding: 26px 20px; } .bridge-card, .intro-card { padding: 23px 20px; } .gem-head { gap: 12px; } .gem-name { font-size: 16px; } .gem-img-link { width: 88px; } .gem-btn { padding: 9px 18px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@font-face{font-family:'Noto Sans TC';font-style:normal;font-weight:400;font-display:swap;src:url('assets/sans-tc.woff') format('woff')}@font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:700;font-display:swap;src:url('assets/serif-tc.woff') format('woff')}</style></head>
+<body><main class="wrap">
+ <header class="hero"><p class="hero-tag">#孩子還小的黃金時光</p><h1 class="hero-title">你最想留住<br><span class="skin-mark">哪一種親子回憶？</span></h1><p class="hero-sub">想像你打開一盒孩子小時候的東西。<br>如果只能留一樣，你會先拿起哪一個？</p></header>
+ <section class="section" id="choose" aria-labelledby="quiz-question"><p class="section-label">點開你選的字母</p><h2 class="quiz-q" id="quiz-question">第一眼，你最想留下哪一樣？</h2><p class="quiz-sub">憑直覺選 A、B、C 或 D，看完整解析與對應水晶</p>
+
+<article class="opt" id="answer-A">
+ <h3><button type="button" class="option-button opt-head" id="pick-A" aria-expanded="false" aria-controls="result-A"><span class="opt-letter">A</span><span>散落的積木</span><span class="expand" aria-hidden="true">＋</span></button></h3>
+ <div class="opt-result" id="result-A" role="region" aria-labelledby="pick-A" hidden>
+  <p class="res-reveal">你最想留住一起玩到忘記時間的笑聲</p><div class="res-intro"><p class="res-t">積木堆到一半就倒了，孩子笑到停不下來。</p><p class="res-t">可能過了很多年，你還記得那天笑得有多大聲。</p></div><section class="res-blk"><h4 class="res-h">你可能想起的那一幕</h4><p class="res-t">你不一定記得那座積木塔疊多高，但你可能記得孩子回頭看你，問「還要再一次嗎？」</p></section><section class="res-blk"><h4 class="res-h">這個選擇在說什麼</h4><p class="res-t">你想留住的是兩個人都沒有在趕時間，可以一起做些沒什麼目的的小事。</p></section><section class="res-blk"><h4 class="res-h">有件事可以放心</h4><p class="res-t">不必每次都想出新玩法。你坐在旁邊一起笑，對孩子就已經是玩在一起。</p></section><section class="res-blk"><h4 class="res-h">這週可以做的一小步</h4><p class="res-t">找十分鐘讓孩子帶你玩。不要教怎麼疊，看看她想把哪一塊放在最上面。</p></section><p class="res-quote">那天最值得記得的，不是積木塔，是你們一起笑。</p>
+  
+  <section class="gem" aria-label="K媽的水晶選物">
+   <p class="gem-label">給自己的一個小小提醒</p>
+   <p class="gem-bridge">給這段回憶挑一件日常選物</p>
+   <div class="gem-card">
+    <div class="gem-head"><a class="gem-img-link" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/c1/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer" aria-label="查看赤子之心商品"><img class="gem-img" src="assets/crystal-c1.webp" width="467" height="700" loading="lazy" alt="赤子之心水晶手鍊實品照片"></a><div class="gem-head-txt"><h4 class="gem-name">赤子之心</h4><p class="gem-stones">銀耀石 × 紅金珠砂 × 紅虎眼</p></div></div>
+    <div class="gem-why"><p>深紅和暖橘像散落一地的積木，讓人想起那些玩到忘了時間的下午。</p></div>
+    <p class="gem-intro">那天最值得記得的，不是積木塔，是你們一起笑。</p>
+    <a class="gem-btn" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/c1/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">看看這一款</a>
+    <div class="gem-code"><p class="gem-code-txt">K媽的專屬折扣碼<br><code>Karen</code></p><button class="gem-code-btn" type="button" data-copy="Karen" aria-describedby="coupon-status-A">複製折扣碼</button></div>
+    <p class="coupon-status" id="coupon-status-A" role="status" aria-live="polite"></p>
+    <p class="gem-source">以上以商品色彩、設計與文化象徵搭配主題，作為日常飾品的選物參考<br>商品規格、售價與折扣適用情形，以商店及結帳頁面為準</p>
+   </div>
+  </section>
+  <button type="button" class="res-close" data-close="A">收起解析，重新選擇</button>
+ </div>
+</article>
+
+<article class="opt" id="answer-B">
+ <h3><button type="button" class="option-button opt-head" id="pick-B" aria-expanded="false" aria-controls="result-B"><span class="opt-letter">B</span><span>沾麵粉的圍裙</span><span class="expand" aria-hidden="true">＋</span></button></h3>
+ <div class="opt-result" id="result-B" role="region" aria-labelledby="pick-B" hidden>
+  <p class="res-reveal">你最想留住一起把日子過好的默契</p><div class="res-intro"><p class="res-t">你在倒麵粉，孩子說「我也要幫忙」。</p><p class="res-t">水槽還沒洗，桌上也亂了，但你們一起做出了一盤有點歪的餅乾。</p></div><section class="res-blk"><h4 class="res-h">你可能想起的那一幕</h4><p class="res-t">有時你邊做家事邊想趕快結束，孩子卻一臉認真，把那一小團麵當成今天最重要的事。</p></section><section class="res-blk"><h4 class="res-h">這個選擇在說什麼</h4><p class="res-t">你珍惜的是有人並肩，就算在做很普通的事，也像一起完成了一件事。</p></section><section class="res-blk"><h4 class="res-h">有件事可以放心</h4><p class="res-t">不必為了留下回憶，多安排一堂課或一趟旅行。把原本就要做的事分一小段給孩子就好。</p></section><section class="res-blk"><h4 class="res-h">這週可以做的一小步</h4><p class="res-t">下一次準備晚餐，請孩子挑兩個碗或洗一顆番茄，做完一起把東西端上桌。</p></section><p class="res-quote">日子沒有比較輕鬆，但有些事，兩個人做就不一樣。</p>
+  
+  <section class="gem" aria-label="K媽的水晶選物">
+   <p class="gem-label">給自己的一個小小提醒</p>
+   <p class="gem-bridge">給這段回憶挑一件日常選物</p>
+   <div class="gem-card">
+    <div class="gem-head"><a class="gem-img-link" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/d2/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer" aria-label="查看幸福家園商品"><img class="gem-img" src="assets/crystal-d2.webp" width="467" height="700" loading="lazy" alt="幸福家園水晶手鍊實品照片"></a><div class="gem-head-txt"><h4 class="gem-name">幸福家園</h4><p class="gem-stones">白水晶 × 灰月光 × 藍月光</p></div></div>
+    <div class="gem-why"><p>灰白和淡藍像落在料理檯上的窗光。一起洗菜、拌麵糊，也可以是家的回憶。</p></div>
+    <p class="gem-intro">日子沒有比較輕鬆，但有些事，兩個人做就不一樣。</p>
+    <a class="gem-btn" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/d2/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">看看這一款</a>
+    <div class="gem-code"><p class="gem-code-txt">K媽的專屬折扣碼<br><code>Karen</code></p><button class="gem-code-btn" type="button" data-copy="Karen" aria-describedby="coupon-status-B">複製折扣碼</button></div>
+    <p class="coupon-status" id="coupon-status-B" role="status" aria-live="polite"></p>
+    <p class="gem-source">以上以商品色彩、設計與文化象徵搭配主題，作為日常飾品的選物參考<br>商品規格、售價與折扣適用情形，以商店及結帳頁面為準</p>
+   </div>
+  </section>
+  <button type="button" class="res-close" data-close="B">收起解析，重新選擇</button>
+ </div>
+</article>
+
+<article class="opt" id="answer-C">
+ <h3><button type="button" class="option-button opt-head" id="pick-C" aria-expanded="false" aria-controls="result-C"><span class="opt-letter">C</span><span>門框的身高記號</span><span class="expand" aria-hidden="true">＋</span></button></h3>
+ <div class="opt-result" id="result-C" role="region" aria-labelledby="pick-C" hidden>
+  <p class="res-reveal">你最想留住親眼看見孩子長大的那一刻</p><div class="res-intro"><p class="res-t">門框上的記號一年比一年高。</p><p class="res-t">那些短短的線，記下的是你真的在場，看著孩子一點一點長大。</p></div><section class="res-blk"><h4 class="res-h">你可能想起的那一幕</h4><p class="res-t">前陣子她還要你幫忙，今天忽然說「我自己來」，你一邊替她開心，一邊有點捨不得。</p></section><section class="res-blk"><h4 class="res-h">這個選擇在說什麼</h4><p class="res-t">你珍惜的不只是第一次會走、第一次上學，也包括那些終於敢開口、終於自己試試看的小進步。</p></section><section class="res-blk"><h4 class="res-h">有件事可以放心</h4><p class="res-t">不用每一刻都拿出手機。偶爾記下孩子說的一句話，回頭看也會想起當時的表情。</p></section><section class="res-blk"><h4 class="res-h">這週可以做的一小步</h4><p class="res-t">在手機備忘錄留下一句「今天她第一次＿＿＿」。不用寫完整故事，能提醒你那一天就好。</p></section><p class="res-quote">看著你長大，原來是每天都在發生的小事。</p>
+  
+  <section class="gem" aria-label="K媽的水晶選物">
+   <p class="gem-label">給自己的一個小小提醒</p>
+   <p class="gem-bridge">給這段回憶挑一件日常選物</p>
+   <div class="gem-card">
+    <div class="gem-head"><a class="gem-img-link" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/c2/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer" aria-label="查看森林之光語商品"><img class="gem-img" src="assets/crystal-c2.webp" width="467" height="700" loading="lazy" alt="森林之光語水晶手鍊實品照片"></a><div class="gem-head-txt"><h4 class="gem-name">森林之光語</h4><p class="gem-stones">黑曜石 × 孔雀石 × 綠葡萄石 × 白水晶</p></div></div>
+    <div class="gem-why"><p>深淺不一的綠像新舊葉子疊在一起，讓人想到門框上一道一道往上長的記號。</p></div>
+    <p class="gem-intro">看著你長大，原來是每天都在發生的小事。</p>
+    <a class="gem-btn" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/c2/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">看看這一款</a>
+    <div class="gem-code"><p class="gem-code-txt">K媽的專屬折扣碼<br><code>Karen</code></p><button class="gem-code-btn" type="button" data-copy="Karen" aria-describedby="coupon-status-C">複製折扣碼</button></div>
+    <p class="coupon-status" id="coupon-status-C" role="status" aria-live="polite"></p>
+    <p class="gem-source">以上以商品色彩、設計與文化象徵搭配主題，作為日常飾品的選物參考<br>商品規格、售價與折扣適用情形，以商店及結帳頁面為準</p>
+   </div>
+  </section>
+  <button type="button" class="res-close" data-close="C">收起解析，重新選擇</button>
+ </div>
+</article>
+
+<article class="opt" id="answer-D">
+ <h3><button type="button" class="option-button opt-head" id="pick-D" aria-expanded="false" aria-controls="result-D"><span class="opt-letter">D</span><span>床邊的布偶</span><span class="expand" aria-hidden="true">＋</span></button></h3>
+ <div class="opt-result" id="result-D" role="region" aria-labelledby="pick-D" hidden>
+  <p class="res-reveal">你最想留住孩子放心靠著你的感覺</p><div class="res-intro"><p class="res-t">那隻耳朵被摸扁的布偶，可能陪過很多個睡不著的晚上。</p><p class="res-t">你想起的，可能是孩子蹭到你旁邊，整個人忽然安靜下來。</p></div><section class="res-blk"><h4 class="res-h">你可能想起的那一幕</h4><p class="res-t">有時候忙了一整天，睡前她還問「可以再抱一下嗎？」你很累，但也記得那個小小的重量。</p></section><section class="res-blk"><h4 class="res-h">這個選擇在說什麼</h4><p class="res-t">你珍惜的是「我知道你在」的安心感。它不一定有一段對話，可能就是一隻手、一個擁抱。</p></section><section class="res-blk"><h4 class="res-h">有件事可以放心</h4><p class="res-t">今天沒力氣講完一本故事也沒關係。留給彼此一句晚安，對孩子來說也算好好道別。</p></section><section class="res-blk"><h4 class="res-h">這週可以做的一小步</h4><p class="res-t">睡前試著說一件你記得的事：「我今天很喜歡你牽著我過馬路。」講完抱一下就好。</p></section><p class="res-quote">就算今天很累，我還是很高興你來靠著我。</p>
+  
+  <section class="gem" aria-label="K媽的水晶選物">
+   <p class="gem-label">給自己的一個小小提醒</p>
+   <p class="gem-bridge">給這段回憶挑一件日常選物</p>
+   <div class="gem-card">
+    <div class="gem-head"><a class="gem-img-link" href="https://omnicrystal.store/shop/destiny-crystals/five-elements/a6/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer" aria-label="查看日月星辰商品"><img class="gem-img" src="assets/crystal-a6.webp" width="467" height="700" loading="lazy" alt="日月星辰水晶手鍊實品照片"></a><div class="gem-head-txt"><h4 class="gem-name">日月星辰</h4><p class="gem-stones">鈦晶 × 太陽石 × 灰月光石</p></div></div>
+    <div class="gem-why"><p>灰月光石配上一點暖金，像床邊那盞還沒熄的小燈，照著孩子最熟悉的布偶。</p></div>
+    <p class="gem-intro">就算今天很累，我還是很高興你來靠著我。</p>
+    <a class="gem-btn" href="https://omnicrystal.store/shop/destiny-crystals/five-elements/a6/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">看看這一款</a>
+    <div class="gem-code"><p class="gem-code-txt">K媽的專屬折扣碼<br><code>Karen</code></p><button class="gem-code-btn" type="button" data-copy="Karen" aria-describedby="coupon-status-D">複製折扣碼</button></div>
+    <p class="coupon-status" id="coupon-status-D" role="status" aria-live="polite"></p>
+    <p class="gem-source">以上以商品色彩、設計與文化象徵搭配主題，作為日常飾品的選物參考<br>商品規格、售價與折扣適用情形，以商店及結帳頁面為準</p>
+   </div>
+  </section>
+  <button type="button" class="res-close" data-close="D">收起解析，重新選擇</button>
+ </div>
+</article>
+ </section>
+ <section class="bridge"><div class="bridge-card"><h2 class="em">不必每一刻都過得很完美</h2><p>有些日子真的很累，想早點把孩子哄睡，也沒有關係。</p><p>能記住的也許只是倒掉的積木、廚房桌上的麵粉，或睡前再多抱的那一下。</p><p>今天挑一件小事就好。<br>不是為了當更好的爸媽，只是想和孩子再待一會兒。</p></div></section>
+ <section class="intro"><div class="intro-card"><h2 class="intro-name">我是 K媽</h2><p class="intro-text">HI，我是K媽，記錄一個媽媽如何把「賺錢、變美、好好生活」這三件事同時做到</p><p class="intro-text" style="margin-top:12px">在這裡跟你聊育兒，也聊當媽媽以後，怎麼把自己的日子過好。</p><p class="intro-text" style="margin-top:14px"><a href="https://www.instagram.com/lovekaren0316/" target="_blank" rel="noopener noreferrer">到 IG 找 K媽 ↗</a></p></div></section>
+ <section class="cta"><h2 class="cta-line">把一段日常放在心上</h2><p class="cta-sub">依照喜歡的色彩與寓意，慢慢挑選</p><a class="skin-btn" href="https://omnicrystal.store/shop/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">逛逛森靈水晶</a><p class="cta-note">本測驗為趣味自我探索，選項不代表心理評估或固定人格分類<br>飾品承載的是個人喜好與提醒，改變仍需要日常的選擇與行動</p></section>
+ <footer class="footer"><a class="footer-acc" href="https://www.instagram.com/lovekaren0316/" target="_blank" rel="noopener noreferrer">@lovekaren0316</a></footer>
+</main><script>
+(() => {
+ const cards = Array.from(document.querySelectorAll('.opt'));
+ function setCard(card, open) {
+  card.classList.toggle('active', open);
+  card.querySelector('.option-button').setAttribute('aria-expanded', String(open));
+  card.querySelector('.expand').textContent = open ? '−' : '＋';
+  card.querySelector('.opt-result').hidden = !open;
+ }
+ function openCard(key, scroll, writeHash = true) {
+  const selected = cards.find(c => c.id === 'answer-' + key);
+  cards.forEach(c => setCard(c, c === selected));
+  if (writeHash) {
+   try { history.replaceState(null, '', selected ? '#answer-' + key : '#choose'); } catch (e) { /* Local file viewers may restrict history */ }
+  }
+  if (scroll && selected) requestAnimationFrame(() => selected.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'}));
+ }
+ cards.forEach(card => card.querySelector('.option-button').addEventListener('click', () => {
+  const isOpen = card.classList.contains('active');
+  openCard(isOpen ? null : card.id.slice(-1), !isOpen);
+ }));
+ document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => {
+  const key = button.dataset.close;
+  openCard(null, false);
+  document.querySelector('#pick-' + key).focus({preventScroll:true});
+  document.querySelector('#choose').scrollIntoView({behavior:'smooth', block:'start'});
+ }));
+ function openFromHash() {
+  const match = location.hash.match(/^#(?:answer-|result-)?([ABCD])$/i);
+  if (match) openCard(match[1].toUpperCase(), true, false);
+ }
+ openFromHash();
+ addEventListener('hashchange', openFromHash);
+ document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+  const status = document.getElementById(button.getAttribute('aria-describedby'));
+  try {
+   await navigator.clipboard.writeText(button.dataset.copy);
+   button.textContent = '已複製';
+   button.classList.add('done');
+   status.textContent = '已複製 Karen，可在結帳時貼上';
+  } catch (error) {
+   status.textContent = '可長按上方 Karen，手動複製折扣碼';
+  }
+ }));
+})();
+</script></body></html>
