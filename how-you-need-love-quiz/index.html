@@ -1,0 +1,339 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F2E6D2"><meta name="description" content="從熱茶、手寫信、毛毯、雙人雨傘選一樣，看妳在關係裡最在意哪種被愛方式。"><title>妳最需要被怎麼愛？｜美麗K媽</title><style>
+@charset "utf-8";
+
+:root { --skin-primary: #B5764A; --skin-accent: #D0A06B; --skin-highlight: #E7C79A; --skin-ink: #3A2717; --skin-cream: #FFFBF4; --skin-bg: #F2E6D2; --skin-warm: #DFC7A0; --skin-white: #3A281B; --shadow-sm: 4px 4px 0 var(--skin-ink); --shadow-md: 7px 7px 0 var(--skin-ink); --shadow-lg: 11px 11px 0 var(--skin-ink); --border-thick: 3px solid var(--skin-warm); --border-medium: 2px solid var(--skin-warm); --radius-md: 16px; --radius-lg: 24px; --radius-pill: 50px; --ease-bounce: 400ms cubic-bezier(0.34,1.56,0.64,1); --serif: "Noto Serif TC",serif; --sans: "Noto Sans TC","Inter",sans-serif; }
+
+* { margin: 0px; padding: 0px; box-sizing: border-box; }
+
+body { background: rgb(242, 230, 210); font-family: var(--sans); color: var(--skin-white); line-height: 1.8; overflow-x: hidden; }
+
+.wrap { max-width: 680px; margin: 0px auto; position: relative; background: var(--skin-bg); }
+
+.blob { position: absolute; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; animation: 8s ease-in-out 0s infinite normal none running morph; opacity: 0.3; z-index: 0; pointer-events: none; filter: blur(6px); }
+
+.blob--1 { width: min(70vw, 420px); height: min(70vw, 420px); background: linear-gradient(135deg, rgb(181, 118, 74), rgb(208, 160, 107)); top: -6%; right: -16%; }
+
+.blob--2 { width: min(60vw, 360px); height: min(60vw, 360px); background: linear-gradient(135deg, rgb(208, 160, 107), rgb(223, 199, 160)); bottom: 8%; left: -18%; animation-delay: -4s; }
+
+@keyframes morph { 
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 40%; }
+  50% { border-radius: 50% 60% 30% 70% / 30% 40% 70% 60%; }
+  75% { border-radius: 60% 30% 60% 40% / 70% 50% 40% 30%; }
+}
+
+.skin-mark { background: var(--skin-highlight); color: rgb(58, 40, 27); padding: 0.08em 0.35em; border-radius: 5px; display: inline-block; box-decoration-break: clone; }
+
+.fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.6s, transform 0.6s; }
+
+.fade-up.visible { opacity: 1; transform: translateY(0px); }
+
+.hero { position: relative; z-index: 1; padding: 62px 28px 44px; text-align: center; }
+
+.hero-tag { display: inline-block; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-medium); border-radius: var(--radius-pill); padding: 6px 16px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow-sm); margin-bottom: 22px; }
+
+.hero-title { font-family: var(--serif); font-weight: 900; font-size: 28px; line-height: 1.5; color: var(--skin-white); }
+
+.hero-sub { margin-top: 16px; font-size: 14px; color: rgba(58, 40, 27, 0.62); line-height: 1.85; }
+
+.section { position: relative; z-index: 1; padding: 34px 28px; }
+
+.section-label { display: inline-block; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-medium); border-radius: var(--radius-pill); padding: 4px 14px; font-size: 12px; font-weight: 700; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+
+.quiz-q { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.6; margin-bottom: 8px; }
+
+.quiz-sub { font-size: 14px; color: rgba(58, 40, 27, 0.55); margin-bottom: 26px; font-weight: 500; }
+
+.opt { background: var(--skin-cream); border: var(--border-thick); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 18px 20px; margin-bottom: 18px; cursor: pointer; transition: transform var(--ease-bounce), box-shadow var(--ease-bounce); }
+
+.opt:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-md); }
+
+.opt.active { box-shadow: var(--shadow-md); }
+
+.opt-head { display: flex; align-items: center; gap: 14px; font-size: 16.5px; font-weight: 700; }
+
+.opt-letter { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--skin-highlight); color: rgb(58, 40, 27); border: var(--border-medium); border-radius: 50%; font-family: Inter; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+
+.opt-result { max-height: 0px; overflow: hidden; transition: max-height 0.5s, margin 0.3s, padding 0.3s; }
+
+.res-reveal { font-family: var(--serif); font-size: 17px; font-weight: 900; color: var(--skin-primary); margin-bottom: 16px; }
+
+.res-reveal span { color: rgba(58, 40, 27, 0.55); font-family: var(--sans); font-size: 13px; font-weight: 700; }
+
+.opt.active .opt-result { max-height: 1800px; margin-top: 16px; padding-top: 16px; border-top: 2px dashed var(--skin-warm); }
+
+.res-blk { margin-bottom: 15px; }
+
+.res-h { font-size: 13px; font-weight: 700; color: var(--skin-primary); margin-bottom: 6px; letter-spacing: 0.03em; }
+
+.res-t { font-size: 14.5px; color: rgba(58, 40, 27, 0.9); line-height: 1.85; }
+
+.res-quote { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--skin-white); background: rgb(253, 245, 234); border-left: 4px solid var(--skin-primary); border-radius: 8px; padding: 12px 16px; margin-top: 10px; line-height: 1.8; }
+
+.gem { margin-top: 24px; padding-top: 20px; border-top: 2px dashed var(--skin-warm); }
+
+.gem-label { display: inline-block; background: var(--skin-highlight); color: rgb(58, 40, 27); border: var(--border-medium); border-radius: var(--radius-pill); padding: 3px 13px; font-size: 11.5px; font-weight: 700; margin-bottom: 13px; }
+
+.gem-intro { font-size: 14px; color: rgba(58, 40, 27, 0.78); line-height: 1.9; margin-bottom: 15px; }
+
+.gem-bridge { font-size: 14.5px; color: rgba(58, 40, 27, 0.92); line-height: 1.9; margin-bottom: 18px; padding-left: 13px; border-left: 3px solid var(--skin-highlight); font-weight: 500; }
+
+.gem-card { background: rgb(253, 245, 234); border: var(--border-medium); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 18px 20px; }
+
+.gem-head { display: flex; flex-direction: row-reverse; align-items: center; gap: 14px; }
+
+.gem-img-link { display: block; flex-shrink: 0; width: clamp(88px, 25vw, 108px); transition: transform var(--ease-bounce); }
+
+.gem-img-link:hover { transform: translate(-3px, -3px); }
+
+.gem-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: var(--border-medium); border-radius: 12px; background: var(--skin-warm); box-shadow: var(--shadow-sm); }
+
+@media (min-width: 640px) {
+  .gem-img-link { width: 216px; }
+}
+
+.gem-head-txt { min-width: 0px; flex: 1 1 0%; }
+
+.gem-name { font-family: var(--serif); font-size: 17.5px; font-weight: 900; color: var(--skin-primary); line-height: 1.5; }
+
+.gem-stones { font-size: 12px; color: rgba(58, 40, 27, 0.5); font-weight: 500; margin-top: 4px; line-height: 1.7; }
+
+.gem-why { font-size: 14px; color: rgba(58, 40, 27, 0.88); line-height: 1.85; margin: 13px 0px 17px; }
+
+.gem-btn { display: inline-flex; align-items: center; gap: 7px; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-medium); border-radius: var(--radius-pill); padding: 11px 28px; font-weight: 900; font-size: 14.5px; text-decoration: none; box-shadow: var(--shadow-sm); transition: transform var(--ease-bounce), box-shadow var(--ease-bounce); }
+
+.gem-btn:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-md); }
+
+.gem-code { margin-top: 14px; background: var(--skin-highlight); border: 2px dashed var(--skin-primary); border-radius: var(--radius-md); padding: 13px 17px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.gem-code-txt { font-size: 14px; color: var(--skin-ink); line-height: 1.75; font-weight: 500; }
+
+.gem-code-txt b { font-family: var(--serif); font-size: 16.5px; font-weight: 900; color: var(--skin-primary); letter-spacing: 0.08em; }
+
+.gem-code-btn { flex-shrink: 0; background: var(--skin-cream); color: var(--skin-primary); border: 2px solid var(--skin-primary); border-radius: var(--radius-pill); padding: 7px 17px; font-family: var(--sans); font-size: 12.5px; font-weight: 900; cursor: pointer; transition: transform var(--ease-bounce), background var(--ease-bounce); }
+
+.gem-code-btn:hover { transform: translate(-2px, -2px); }
+
+.gem-code-btn.done { background: var(--skin-primary); color: rgb(255, 255, 255); }
+
+.gem-more { margin-top: 18px; font-size: 13.5px; color: rgba(58, 40, 27, 0.62); font-weight: 500; line-height: 1.8; }
+
+.gem-more a { color: var(--skin-primary); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--skin-highlight); }
+
+.transition { text-align: center; padding: 14px 0px; position: relative; z-index: 1; }
+
+.transition-text { display: inline-block; background: var(--skin-cream); border: var(--border-medium); border-radius: var(--radius-pill); padding: 8px 20px; font-size: 14px; font-weight: 700; box-shadow: var(--shadow-sm); }
+
+.bridge { position: relative; z-index: 1; padding: 34px 28px; }
+
+.bridge-card { background: var(--skin-cream); border: var(--border-thick); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 28px 24px; }
+
+.bridge p { font-size: 15px; color: rgba(58, 40, 27, 0.88); line-height: 1.9; margin-bottom: 14px; }
+
+.bridge .em { font-family: var(--serif); font-size: 18px; font-weight: 900; line-height: 1.7; margin: 6px 0px 16px; }
+
+.intro { position: relative; z-index: 1; padding: 34px 28px; }
+
+.intro-card { background: rgb(253, 245, 234); border: var(--border-thick); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 26px 24px; }
+
+.intro-name { font-family: var(--serif); font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+
+.intro-text { font-size: 14.5px; color: rgba(58, 40, 27, 0.88); line-height: 1.9; }
+
+.cta { position: relative; z-index: 1; padding: 26px 28px 56px; text-align: center; }
+
+.cta-line { font-family: var(--serif); font-size: 21px; font-weight: 900; line-height: 1.6; margin-bottom: 10px; }
+
+.cta-sub { font-size: 14.5px; color: rgba(58, 40, 27, 0.55); margin-bottom: 26px; line-height: 1.8; font-weight: 500; }
+
+.skin-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-thick); border-radius: var(--radius-pill); padding: 16px 44px; font-weight: 900; font-size: 18px; box-shadow: var(--shadow-md); transition: transform var(--ease-bounce), box-shadow var(--ease-bounce); position: relative; overflow: hidden; cursor: pointer; text-decoration: none; }
+
+.skin-btn:hover { transform: translate(-4px, -4px); box-shadow: var(--shadow-lg); }
+
+.skin-btn::after { content: ""; position: absolute; top: 0px; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent); transform: skewX(-25deg); animation: 3s ease-in-out 0s infinite normal none running shine; }
+
+@keyframes shine { 
+  0% { left: -100%; }
+  20% { left: 150%; }
+  100% { left: 150%; }
+}
+
+.cta-note { margin-top: 16px; font-size: 12.5px; color: rgba(58, 40, 27, 0.5); font-weight: 500; }
+
+.footer { position: relative; z-index: 1; padding: 22px 28px 40px; text-align: center; }
+
+.footer-acc { font-style: italic; font-size: 14px; color: var(--skin-primary); font-weight: 700; }
+
+.side-cta { display: none; }
+
+@media (min-width: 1120px) {
+  .side-cta { display: block; position: fixed; top: 140px; right: max(20px, -560px + 50vw); width: 200px; z-index: 40; background: var(--skin-cream); border: var(--border-thick); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 18px 18px 20px; text-align: center; }
+  .side-cta .fk { font-family: var(--sans); font-size: 10px; letter-spacing: 0.14em; color: var(--skin-primary); font-weight: 700; margin-bottom: 8px; }
+  .side-cta h4 { font-family: var(--serif); font-size: 16px; font-weight: 900; color: var(--skin-white); line-height: 1.5; margin-bottom: 12px; }
+  .side-cta h4 .g { color: var(--skin-primary); }
+  .side-cta a { display: block; background: var(--skin-primary); color: rgb(255, 255, 255); border: var(--border-medium); border-radius: var(--radius-pill); padding: 11px 14px; font-weight: 900; font-size: 14px; text-decoration: none; box-shadow: var(--shadow-sm); transition: transform var(--ease-bounce); }
+  .side-cta a:hover { transform: translate(-2px, -2px); }
+}
+
+h2, h3 { font-size: inherit; }
+
+.option-button { border: 0px; background: none; color: inherit; font-family: inherit; width: 100%; text-align: left; cursor: pointer; padding: 0px; }
+
+.expand { margin-left: auto; color: var(--skin-primary); }
+
+.opt-result[hidden] { display: none; }
+
+.opt.active .opt-result { max-height: none; overflow: visible; }
+
+.opt-head:focus-visible, .gem-btn:focus-visible { outline: 3px solid var(--skin-primary); outline-offset: 6px; }
+
+.fade-up { opacity: 1; transform: none; }
+
+.hero-title { font-size: clamp(24px, 5vw, 30px); }
+
+.opt { cursor: default; }
+
+.gem-img { object-fit: cover; }
+
+@media (max-width: 400px) {
+  .hero, .section, .intro, .cta { padding-left: 20px; padding-right: 20px; }
+  .opt { padding: 18px 15px; }
+  .gem-card { padding: 16px; }
+  .gem-head { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: auto ease 0s 1 normal none running none !important; transition: none !important; }
+}
+
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+.wrap { width: 100%; }
+.opt-head { line-height: 1.65; }
+.option-button { min-height: 38px; }
+.option-button:focus-visible, a:focus-visible, .gem-code-btn:focus-visible { outline: 3px solid var(--skin-primary); outline-offset: 5px; border-radius: 6px; }
+.opt { scroll-margin-top: 20px; }
+.opt-result { transition: none; }
+.res-reveal { font-size: 19px; line-height: 1.7; }
+.res-intro { margin-bottom: 22px; }
+.res-t + .res-t { margin-top: 9px; }
+.res-blk { margin-bottom: 23px; }
+.res-h { font-size: 14px; }
+.gem-img { object-fit: contain; aspect-ratio: 4 / 5; background: #f4eee5; }
+.gem-why p + p { margin-top: 10px; }
+.gem-source { font-size: 11.5px; line-height: 1.8; color: #786958; margin-top: 14px; }
+.gem-code-txt { font-size: 12.5px; }
+.gem-code-txt code { font-size: 17px; font-family: inherit; font-weight: 800; }
+.coupon-status { font-size: 12px; color: #786958; margin-top: 8px; min-height: 22px; }
+.res-close { display: inline-block; border: 0; border-bottom: 1px solid var(--skin-warm); padding: 8px 0 2px; color: var(--skin-primary); background: transparent; font: inherit; font-size: 13px; cursor: pointer; margin-top: 20px; }
+.bridge-card p:last-child { margin-bottom: 0; }
+.intro-text a { color: var(--skin-primary); text-underline-offset: 4px; }
+.footer { padding-top: 5px; }
+.footer a { color: inherit; text-decoration: none; }
+.hero { padding-bottom: 40px; }
+.section { padding-top: 34px; }
+.hero-sub, .quiz-sub, .cta-sub { color: #7c6a57; }
+.cta-note { color: #7c6a57; line-height: 1.85; }
+@media (max-width: 400px) { .bridge { padding: 26px 20px; } .bridge-card, .intro-card { padding: 23px 20px; } .gem-head { gap: 12px; } .gem-name { font-size: 16px; } .gem-img-link { width: 88px; } .gem-btn { padding: 9px 18px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@font-face{font-family:'Noto Sans TC';font-style:normal;font-weight:400;font-display:swap;src:url('assets/sans-tc.woff') format('woff')}@font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:700;font-display:swap;src:url('assets/serif-tc.woff') format('woff')}</style>
+<style>.gem-head>div{min-width:0}.gem-stone{font-size:14px;line-height:1.5;color:#684739}.option-button:focus-visible,.res-close:focus-visible,a:focus-visible{outline:3px solid #914f37;outline-offset:4px}.quiz-note{margin:1rem 0;color:#684739;font-size:.875rem}.hero-sub{max-width:32rem;margin-inline:auto}</style></head><body><main class="wrap">
+<header class="hero"><p class="hero-tag">#愛是什麼</p><h1 class="hero-title">妳最需要<br><span class="skin-mark">被怎麼愛？</span></h1><p class="hero-sub">想像妳結束了很長的一天<br>有四樣東西放在眼前，妳第一眼想選哪個？</p></header>
+<section class="section" id="choose" aria-labelledby="quiz-question"><p class="section-label">點開妳選的字母</p><h2 class="quiz-q" id="quiz-question">憑直覺選一樣</h2><p class="quiz-sub">點一下看解析和對應的水晶選物</p><article class="opt" id="answer-A">
+ <h3><button type="button" class="option-button opt-head" id="pick-A" aria-expanded="false" aria-controls="result-A"><span class="opt-letter">A</span><span>熱茶</span><span class="expand" aria-hidden="true">＋</span></button></h3>
+ <div class="opt-result" id="result-A" role="region" aria-labelledby="pick-A" hidden>
+ <p class="res-reveal">妳想要的是，日常有人記得妳</p><div class="res-intro"><p class="res-t">下雨回到家，桌上有杯還溫熱的茶。妳還沒說今天過得怎麼樣，對方已經記得妳喜歡喝什麼。</p></div>
+ <section class="res-blk"><h4 class="res-h">被主動惦記</h4><p class="res-t">妳很容易被這些小事打動：出門前被提醒帶傘，忙到忘了吃飯時有人留一口熱的。妳在意的是，平常也有人把妳放在心上。</p></section>
+ <p class="res-quote">妳可以說：我忙到晚回家時，如果你幫我留點吃的，我會覺得被照顧。</p>
+ <section class="gem" aria-label="K 媽的水晶選物"><p class="gem-label">K 媽的水晶選物</p><p class="gem-bridge">挑一件每天看得到的小提醒</p>
+ <div class="gem-card"><div class="gem-head"><a class="gem-img-link" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/d4/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer" aria-label="查看喜悅和旋商品"><img class="gem-img" src="assets/crystal-A.webp" width="500" height="625" loading="lazy" alt="森靈水晶 喜悅和旋手鍊"></a><div><h4 class="gem-name">喜悅和旋</h4><p class="gem-stone">托帕石 × 粉水晶 × 海藍寶</p></div></div>
+ <div class="gem-why"><p>粉晶的淡色配上海藍寶，像替平常的一天留一點溫柔。</p></div>
+ <a class="gem-btn" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/d4/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">看看這一款</a>
+ <div class="gem-code"><p class="gem-code-txt">K 媽的專屬折扣碼<br><code>Karen</code></p><button class="gem-code-btn" type="button" data-copy="Karen" aria-describedby="coupon-status-A">複製折扣碼</button></div>
+ <p class="coupon-status" id="coupon-status-A" role="status" aria-live="polite"></p><p class="gem-source">圖片及商品：森靈水晶。商品規格、售價與折扣以商店結帳頁為準。</p>
+ </div></section><button type="button" class="res-close" data-close="A">收起解析，重新選擇</button></div></article><article class="opt" id="answer-B">
+ <h3><button type="button" class="option-button opt-head" id="pick-B" aria-expanded="false" aria-controls="result-B"><span class="opt-letter">B</span><span>手寫信</span><span class="expand" aria-hidden="true">＋</span></button></h3>
+ <div class="opt-result" id="result-B" role="region" aria-labelledby="pick-B" hidden>
+ <p class="res-reveal">妳想要的是，心意有人願意說出口</p><div class="res-intro"><p class="res-t">妳拿起那封信，最想知道的不是它寫得漂不漂亮，是對方有沒有把平常沒說出口的話寫給妳。</p></div>
+ <section class="res-blk"><h4 class="res-h">被好好說愛</h4><p class="res-t">妳很珍惜一句具體的「謝謝妳」，也希望有不舒服的地方能好好講清楚。一直靠猜心意，對妳來說比吵一架還累。</p></section>
+ <p class="res-quote">妳可以說：我有時候真的猜不到你在想什麼，你願意告訴我嗎？</p>
+ <section class="gem" aria-label="K 媽的水晶選物"><p class="gem-label">K 媽的水晶選物</p><p class="gem-bridge">挑一件每天看得到的小提醒</p>
+ <div class="gem-card"><div class="gem-head"><a class="gem-img-link" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/c3/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer" aria-label="查看夢想傳聲商品"><img class="gem-img" src="assets/crystal-B.webp" width="500" height="625" loading="lazy" alt="森靈水晶 夢想傳聲手鍊"></a><div><h4 class="gem-name">夢想傳聲</h4><p class="gem-stone">海藍寶 × 金耀石</p></div></div>
+ <div class="gem-why"><p>一點清透的藍配上沉穩的深色，提醒自己把心裡話慢慢說清楚。</p></div>
+ <a class="gem-btn" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/c3/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">看看這一款</a>
+ <div class="gem-code"><p class="gem-code-txt">K 媽的專屬折扣碼<br><code>Karen</code></p><button class="gem-code-btn" type="button" data-copy="Karen" aria-describedby="coupon-status-B">複製折扣碼</button></div>
+ <p class="coupon-status" id="coupon-status-B" role="status" aria-live="polite"></p><p class="gem-source">圖片及商品：森靈水晶。商品規格、售價與折扣以商店結帳頁為準。</p>
+ </div></section><button type="button" class="res-close" data-close="B">收起解析，重新選擇</button></div></article><article class="opt" id="answer-C">
+ <h3><button type="button" class="option-button opt-head" id="pick-C" aria-expanded="false" aria-controls="result-C"><span class="opt-letter">C</span><span>毛毯</span><span class="expand" aria-hidden="true">＋</span></button></h3>
+ <div class="opt-result" id="result-C" role="region" aria-labelledby="pick-C" hidden>
+ <p class="res-reveal">妳想要的是，累的時候可以卸下防備</p><div class="res-intro"><p class="res-t">妳想找一個地方好好坐下來，把自己裹進毛毯裡，不用馬上解釋今天為什麼累。</p></div>
+ <section class="res-blk"><h4 class="res-h">被溫柔接住</h4><p class="res-t">妳需要有人先聽妳把話講完。很多時候，一個擁抱或安靜陪妳坐一會，比十個解決辦法更有用。</p></section>
+ <p class="res-quote">妳可以說：我現在還不想想辦法，你可以先陪我坐一下嗎？</p>
+ <section class="gem" aria-label="K 媽的水晶選物"><p class="gem-label">K 媽的水晶選物</p><p class="gem-bridge">挑一件每天看得到的小提醒</p>
+ <div class="gem-card"><div class="gem-head"><a class="gem-img-link" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/d2/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer" aria-label="查看幸福家園商品"><img class="gem-img" src="assets/crystal-C.webp" width="500" height="625" loading="lazy" alt="森靈水晶 幸福家園手鍊"></a><div><h4 class="gem-name">幸福家園</h4><p class="gem-stone">白水晶 × 灰月光 × 藍月光</p></div></div>
+ <div class="gem-why"><p>柔和的灰白色很好搭，也像給自己留一塊安靜的地方。</p></div>
+ <a class="gem-btn" href="https://omnicrystal.store/shop/destiny-crystals/zodiac/d2/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">看看這一款</a>
+ <div class="gem-code"><p class="gem-code-txt">K 媽的專屬折扣碼<br><code>Karen</code></p><button class="gem-code-btn" type="button" data-copy="Karen" aria-describedby="coupon-status-C">複製折扣碼</button></div>
+ <p class="coupon-status" id="coupon-status-C" role="status" aria-live="polite"></p><p class="gem-source">圖片及商品：森靈水晶。商品規格、售價與折扣以商店結帳頁為準。</p>
+ </div></section><button type="button" class="res-close" data-close="C">收起解析，重新選擇</button></div></article><article class="opt" id="answer-D">
+ <h3><button type="button" class="option-button opt-head" id="pick-D" aria-expanded="false" aria-controls="result-D"><span class="opt-letter">D</span><span>雙人雨傘</span><span class="expand" aria-hidden="true">＋</span></button></h3>
+ <div class="opt-result" id="result-D" role="region" aria-labelledby="pick-D" hidden>
+ <p class="res-reveal">妳想要的是，遇到事情有人一起扛</p><div class="res-intro"><p class="res-t">妳看見那把傘，想的是下大雨時，身邊的人願不願意靠近一點，讓兩個人都不淋濕。</p></div>
+ <section class="res-blk"><h4 class="res-h">被並肩支持</h4><p class="res-t">妳很在意承諾能不能落到行動。遇到難做的決定、很煩的家務或突然來的麻煩，妳希望有人和妳商量，再一起分擔。</p></section>
+ <p class="res-quote">妳可以說：這件事我一個人有點扛不住，我們能不能分一下怎麼做？</p>
+ <section class="gem" aria-label="K 媽的水晶選物"><p class="gem-label">K 媽的水晶選物</p><p class="gem-bridge">挑一件每天看得到的小提醒</p>
+ <div class="gem-card"><div class="gem-head"><a class="gem-img-link" href="https://omnicrystal.store/shop/destiny-crystals/five-elements/mu/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer" aria-label="查看朝暮相守商品"><img class="gem-img" src="assets/crystal-D.webp" width="500" height="625" loading="lazy" alt="森靈水晶 朝暮相守手鍊"></a><div><h4 class="gem-name">朝暮相守</h4><p class="gem-stone">紫金珠砂 × 紫水晶 × 紅金珠砂 × 紅虎眼</p></div></div>
+ <div class="gem-why"><p>暖紅搭配紫晶的深色，呼應這份有事可以一起面對的踏實感。</p></div>
+ <a class="gem-btn" href="https://omnicrystal.store/shop/destiny-crystals/five-elements/mu/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">看看這一款</a>
+ <div class="gem-code"><p class="gem-code-txt">K 媽的專屬折扣碼<br><code>Karen</code></p><button class="gem-code-btn" type="button" data-copy="Karen" aria-describedby="coupon-status-D">複製折扣碼</button></div>
+ <p class="coupon-status" id="coupon-status-D" role="status" aria-live="polite"></p><p class="gem-source">圖片及商品：森靈水晶。商品規格、售價與折扣以商店結帳頁為準。</p>
+ </div></section><button type="button" class="res-close" data-close="D">收起解析，重新選擇</button></div></article><p class="quiz-note">這是趣味自我探索，沒有標準答案，也不是心理診斷。</p></section>
+<section class="bridge"><div class="bridge-card"><h2 class="em">把妳在意的事說清楚</h2><p>很小的事也可以開口。從一句「這樣做，我會覺得自己被放在心上」開始就好。</p></div></section>
+<section class="intro"><div class="intro-card"><h2 class="intro-name">我是 K 媽</h2><p class="intro-text">在這裡跟妳聊家庭、關係，也聊怎麼在忙碌裡把自己照顧好。</p></div></section>
+<section class="cta"><h2 class="cta-line">給自己留一點溫柔</h2><p class="cta-sub">照自己的喜好慢慢挑</p><a class="skin-btn" href="https://omnicrystal.store/shop/?utm_source=Karen&amp;utm_medium=message" target="_blank" rel="noopener noreferrer">逛逛森靈水晶</a></section>
+<footer class="footer"><a class="footer-acc" href="https://www.instagram.com/lovekaren0316/" target="_blank" rel="noopener noreferrer">@lovekaren0316</a></footer></main><script>
+(() => {
+ const cards = Array.from(document.querySelectorAll('.opt'));
+ function setCard(card, open) {
+  card.classList.toggle('active', open);
+  card.querySelector('.option-button').setAttribute('aria-expanded', String(open));
+  card.querySelector('.expand').textContent = open ? '−' : '＋';
+  card.querySelector('.opt-result').hidden = !open;
+ }
+ function openCard(key, scroll, writeHash = true) {
+  const selected = cards.find(c => c.id === 'answer-' + key);
+  cards.forEach(c => setCard(c, c === selected));
+  if (writeHash) {
+   try { history.replaceState(null, '', selected ? '#answer-' + key : '#choose'); } catch (e) { /* Local file viewers may restrict history */ }
+  }
+  if (scroll && selected) requestAnimationFrame(() => selected.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'}));
+ }
+ cards.forEach(card => card.querySelector('.option-button').addEventListener('click', () => {
+  const isOpen = card.classList.contains('active');
+  openCard(isOpen ? null : card.id.slice(-1), !isOpen);
+ }));
+ document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => {
+  const key = button.dataset.close;
+  openCard(null, false);
+  document.querySelector('#pick-' + key).focus({preventScroll:true});
+  document.querySelector('#choose').scrollIntoView({behavior:'smooth', block:'start'});
+ }));
+ function openFromHash() {
+  const match = location.hash.match(/^#(?:answer-|result-)?([ABCD])$/i);
+  if (match) openCard(match[1].toUpperCase(), true, false);
+ }
+ openFromHash();
+ addEventListener('hashchange', openFromHash);
+ document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+  const status = document.getElementById(button.getAttribute('aria-describedby'));
+  try {
+   await navigator.clipboard.writeText(button.dataset.copy);
+   button.textContent = '已複製';
+   button.classList.add('done');
+   status.textContent = '已複製 Karen，可在結帳時貼上';
+  } catch (error) {
+   status.textContent = '可長按上方 Karen，手動複製折扣碼';
+  }
+ }));
+})();
+</script></body></html>
